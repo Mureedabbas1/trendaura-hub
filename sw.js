@@ -1,4 +1,4 @@
-const CACHE_NAME = "trendaura-shell-v3";
+const CACHE_NAME = "trendaura-shell-v4";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./trendaura-logo.jpg"];
 
 self.addEventListener("install", event => {
