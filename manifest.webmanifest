@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "TrendAura Hub",
+  "short_name": "TrendAura",
+  "description": "Worldwide finds, smart picks — discover something you'll love.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f5ef",
+  "theme_color": "#172820",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
