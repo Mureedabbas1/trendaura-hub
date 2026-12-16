@@ -1,5 +1,5 @@
-const CACHE_NAME = "trendaura-shell-v1";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+const CACHE_NAME = "trendaura-shell-v2";
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./Gemini_Generated_Image_2f58cb49ce5a5c0c%20(1).jpeg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
