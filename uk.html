@@ -64,4 +64,5 @@ function addProduct(){let name=document.getElementById("newName").value.trim(),l
 function removeProduct(i){if(confirm("Remove this product from the preview store?")){products.splice(i,1);save()}}
 function renderAdmin(){document.getElementById("totalCount").textContent=products.length;document.getElementById("adminRows").innerHTML=products.map((p,i)=>'<tr><td>'+esc(p.emoji)+' '+esc(p.name)+'</td><td>'+esc(p.category)+'</td><td>'+esc(p.price)+'</td><td><button class="danger" onclick="removeProduct('+i+')">Delete</button></td></tr>').join("")}
 renderProducts();
-</script></body></html>
+</script><nav aria-label="Site information" style="padding:22px 4%;text-align:center;line-height:2;background:#fff;border-top:1px solid #e8ebf2"><a href="about.html">About</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="affiliate-disclosure.html">Affiliate Disclosure</a> · <a href="faq.html">FAQ</a> · <a href="contact.html">Contact</a></nav>
+</body></html>
