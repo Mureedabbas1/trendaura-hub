@@ -1,111 +1,38 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#172820">
-<title>TrendAura Hub — Product Admin</title>
-<style>
-:root{--bg:#f4f3ef;--paper:#fff;--ink:#18211d;--muted:#758078;--line:#e5e9e4;--green:#1d4636;--gold:#c5a56a;--red:#a33b35;--shadow:0 14px 40px #14251b0c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:#172820;color:#f7f5ef;padding:28px 18px;display:flex;flex-direction:column;gap:30px}.brand{font:600 27px Georgia,serif;letter-spacing:.3px;padding:4px 10px}.brand span{color:#d5b77f}.side small{color:#b8c6bd;letter-spacing:2px;text-transform:uppercase;font-size:10px;padding:0 10px}.nav{display:grid;gap:7px}.nav a{color:#dce5de;text-decoration:none;padding:12px 13px;border-radius:10px}.nav a.active,.nav a:hover{background:#ffffff16;color:#fff}.sidefoot{margin-top:auto;color:#b8c6bd;font-size:12px;padding:0 10px}.main{padding:30px clamp(18px,4vw,54px);max-width:1500px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.eyebrow{color:#8b7650;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700;margin:0 0 6px}h1{font:600 clamp(29px,4vw,40px)/1.1 Georgia,serif;margin:0}.sub{color:var(--muted);margin:8px 0 0}.status{font-size:12px;border:1px solid #e6d8b9;background:#fffaf0;color:#80642f;padding:8px 12px;border-radius:999px;white-space:nowrap}.notice{background:#fffaf0;border:1px solid #eadbb9;border-radius:13px;padding:14px 16px;color:#6f5b32;margin-bottom:22px;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:18px 20px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font:600 30px Georgia,serif;display:block;margin-top:5px}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;align-items:start}.panel{padding:22px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}h2{font:600 23px Georgia,serif;margin:0}.muted{color:var(--muted);font-size:13px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#46534b}input,select,textarea{width:100%;border:1px solid #dfe5df;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:#648b73;box-shadow:0 0 0 3px #648b7318}textarea{min-height:94px;resize:vertical}.hint{font-size:11px;color:var(--muted)}.preview{height:170px;border:1px dashed #cbd4cb;border-radius:12px;background:#f8faf8;display:grid;place-items:center;overflow:hidden;color:#88938b;font-size:12px}.preview img{width:100%;height:100%;object-fit:contain}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:700;font-size:13px}.primary{background:var(--green);color:#fff}.secondary{background:#edf1ed;color:#304238}.danger{background:#fff0ef;color:var(--red)}.toolbar{display:flex;gap:9px;margin:12px 0 15px}.toolbar input{flex:1}.productlist{display:grid;gap:10px}.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:12px}.thumb{width:64px;height:64px;border-radius:9px;background:#f1f3ef;object-fit:cover}.item h3{font-size:14px;margin:0 0 3px}.item p{font-size:12px;color:var(--muted);margin:0}.itemactions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.mini{font-size:11px;padding:7px 9px;border-radius:7px;border:0;background:#edf1ed;color:#33483c}.mini.del{background:#fff0ef;color:var(--red)}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #d7dfd7;border-radius:12px;font-size:13px}.footnote{font-size:11px;color:var(--muted);margin-top:16px}.mobilebrand{display:none}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.shell{grid-template-columns:1fr}.side{padding:12px 16px;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:23px}.side small,.sidefoot{display:none}.nav{display:flex}.nav a{font-size:12px;padding:8px}.main{padding-top:22px}}
-@media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:24px}.stat span{font-size:11px}.panel{padding:16px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.item{grid-template-columns:52px 1fr}.thumb{width:52px;height:52px}.itemactions{grid-column:2;justify-content:flex-start}.status{white-space:normal}}
-</style>
-</head>
-<body>
-<div class="shell">
-<aside class="side">
- <div class="brand">TrendAura <span>Hub</span></div>
- <nav class="nav"><a class="active" href="#products">Products</a><a href="https://trendaurahub.store/" target="_blank" rel="noopener">View Store ↗</a></nav>
- <div class="sidefoot">Product management<br>Admin preview v1</div>
-</aside>
-<main class="main">
- <header class="top"><div><p class="eyebrow">Store management</p><h1>Product dashboard</h1><p class="sub">Add and organise products for your Pakistan and Global collections.</p></div><span class="status">Preview mode · This browser only</span></header>
- <div class="notice"><strong>Important:</strong> This is the first working preview. Products and uploaded photos are saved only in this browser for now. They are not yet published to the public store or synced to another device. Secure login and shared database/storage will be connected in the next stage.</div>
- <section class="stats"><div class="stat"><span>Total products</span><strong id="totalCount">0</strong></div><div class="stat"><span>Published</span><strong id="publishedCount">0</strong></div><div class="stat"><span>Drafts</span><strong id="draftCount">0</strong></div></section>
- <div class="layout" id="products">
-  <section class="panel">
-   <div class="panelhead"><div><p class="eyebrow">Product details</p><h2 id="formTitle">Add a product</h2></div><span class="muted">01 / Details</span></div>
-   <form id="productForm">
-    <input type="hidden" id="editId">
-    <div class="formgrid">
-     <div class="field full"><label for="name">Product name *</label><input id="name" required maxlength="120" placeholder="e.g. Wireless Noise Cancelling Headphones"></div>
-     <div class="field"><label for="category">Category *</label><select id="category" required><option value="">Choose category</option><option>Tech</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Lifestyle</option><option>Fitness</option></select></div>
-     <div class="field"><label for="store">Store / Market *</label><select id="store" required><option value="global">Global (UK, USA & Canada)</option><option value="pk">Pakistan</option><option value="both">Both stores</option></select></div>
-     <div class="field"><label for="price">Price</label><input id="price" maxlength="40" placeholder="e.g. $49.99 or Rs. 5,999"></div>
-     <div class="field"><label for="oldPrice">Original price (optional)</label><input id="oldPrice" maxlength="40" placeholder="e.g. $69.99"></div>
-     <div class="field full"><label for="affiliate">Affiliate product link *</label><input id="affiliate" type="url" required placeholder="https://..."><span class="hint">Paste your complete affiliate URL, including tracking parameters.</span></div>
-     <div class="field full"><label for="imageUrl">Product image URL</label><input id="imageUrl" type="url" placeholder="https://..."></div>
-     <div class="field full"><label for="imageFile">Or upload product photo</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"><span class="hint">Preview upload only. Large image files are not recommended in browser storage.</span></div>
-     <div class="field full"><div class="preview" id="imagePreview">Product image preview</div></div>
-     <div class="field full"><label for="description">Product description *</label><textarea id="description" required maxlength="700" placeholder="Write a helpful, accurate product description..."></textarea></div>
-     <div class="field"><label for="status">Visibility</label><select id="status"><option value="draft">Save as draft</option><option value="published">Published (preview only)</option></select></div>
-     <div class="field"><label for="featured">Featured product</label><select id="featured"><option value="no">No</option><option value="yes">Yes</option></select></div>
-    </div>
-    <div class="actions"><button class="btn primary" type="submit" id="saveBtn">Save product</button><button class="btn secondary" type="button" id="resetBtn">Clear form</button></div>
-   </form>
-  </section>
-  <section class="panel">
-   <div class="panelhead"><div><p class="eyebrow">Your catalogue</p><h2>Products</h2></div><span class="muted" id="listCount">0 items</span></div>
-   <div class="toolbar"><input id="search" type="search" placeholder="Search products..." aria-label="Search products"></div>
-   <div class="productlist" id="productList"><div class="empty">No products added yet. Add your first product using the form.</div></div>
-   <div class="actions"><button class="btn secondary" id="exportBtn" type="button">Export products JSON</button><button class="btn danger" id="clearAllBtn" type="button">Clear all</button></div>
-   <p class="footnote">Export creates a backup file for the next database-import step. It does not publish products.</p>
-  </section>
- </div>
-</main>
-</div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TrendAura Hub Admin</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"></script><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#18211d;font:15px system-ui;padding:24px}.wrap{max-width:1150px;margin:auto}.brand{font:28px Georgia;color:#1d4636}.brand b{color:#c5a56a}.panel{background:white;border:1px solid #e5e9e4;border-radius:15px;padding:22px;margin:16px 0}.login{max-width:430px;margin:9vh auto}h1{font:34px Georgia;margin:8px 0}h2{font:23px Georgia;margin:0}.muted{color:#758078}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.full{grid-column:1/-1}label{font-size:12px;font-weight:700}input,select,textarea{width:100%;padding:11px;border:1px solid #dfe5df;border-radius:9px;font:inherit}textarea{min-height:90px}.btn{border:0;border-radius:9px;padding:11px 15px;margin:5px 5px 5px 0;font-weight:700;cursor:pointer}.primary{background:#1d4636;color:white}.secondary{background:#edf1ed}.danger{background:#fff0ef;color:#a33b35}.notice{background:#fffaf0;border:1px solid #eadbb9;padding:12px;border-radius:10px;font-size:13px;margin:14px 0}.error{color:#a33b35;white-space:pre-wrap}.hidden{display:none!important}.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:white;border:1px solid #e5e9e4;padding:12px 18px;border-radius:10px}.stat strong{display:block;font:25px Georgia}.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}.item{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;border:1px solid #e5e9e4;padding:9px;border-radius:10px;margin:9px 0}.thumb{width:58px;height:58px;object-fit:cover;border-radius:8px}.item h3{font-size:14px;margin:0}.item p{font-size:12px;color:#758078;margin:2px 0}.mini{border:0;padding:7px;border-radius:6px;margin:2px;cursor:pointer}.preview{max-width:130px;max-height:100px;object-fit:contain}@media(max-width:800px){.columns{grid-template-columns:1fr}}@media(max-width:550px){body{padding:12px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.item{grid-template-columns:45px 1fr}.thumb{width:45px;height:45px}.item>div:last-child{grid-column:2}}
+</style></head><body><div class="wrap"><div class="brand">TrendAura <b>Hub</b></div>
+<section id="login" class="panel login"><p class="muted">SECURE ADMIN ACCESS</p><h1>Welcome back</h1><div class="notice">Only <b>trendora917@gmail.com</b> is authorised. First time? Create your account and verify your email.</div><div class="field"><label>Email</label><input id="email" type="email" value="trendora917@gmail.com"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="Enter your password"></div><button class="btn primary" id="signin">Sign in</button><button class="btn secondary" id="signup">Create admin account</button><button class="btn secondary" id="reset">Reset password</button><p id="loginmsg" class="error"></p></section>
+<section id="app" class="hidden"><header style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap"><div><p class="muted">STORE MANAGEMENT</p><h1>Product dashboard</h1></div><div><span id="who" class="muted"></span><button id="logout" class="btn secondary">Sign out</button></div></header>
+<div class="stats"><div class="stat">Total<strong id="total">0</strong></div><div class="stat">Published<strong id="pub">0</strong></div><div class="stat">Drafts<strong id="draft">0</strong></div></div>
+<div class="columns"><section class="panel"><h2 id="heading">Add a product</h2><form id="form"><input id="id" type="hidden"><div class="grid">
+<div class="field full"><label>Product name *</label><input id="title" required maxlength="120"></div>
+<div class="field"><label>Category</label><select id="category"><option>Tech</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Lifestyle</option><option>Fitness</option></select></div>
+<div class="field"><label>Market</label><select id="market"><option value="global">Global (UK, USA & Canada)</option><option value="pk">Pakistan</option></select></div>
+<div class="field"><label>Merchant</label><input id="merchant"></div><div class="field"><label>Price</label><input id="price"></div><div class="field"><label>Original price</label><input id="oldprice"></div>
+<div class="field full"><label>Affiliate link *</label><input id="affiliate" type="url" required placeholder="https://..."></div>
+<div class="field full"><label>Image URL</label><input id="imageurl" type="url"></div>
+<div class="field full"><label>Or upload image (JPG/PNG/WebP, max 5 MB)</label><input id="imagefile" type="file" accept="image/jpeg,image/png,image/webp"><img id="preview" class="preview hidden" alt="Preview"></div>
+<div class="field full"><label>Description *</label><textarea id="description" required maxlength="700"></textarea></div>
+<div class="field"><label>Visibility</label><select id="status"><option value="draft">Draft</option><option value="published">Published</option></select></div>
+<div class="field"><label>Featured</label><select id="featured"><option value="false">No</option><option value="true">Yes</option></select></div>
+</div><button class="btn primary" type="submit">Save product</button><button class="btn secondary" type="button" id="clear">Clear</button><p id="formmsg" class="error"></p></form></section>
+<section class="panel"><div style="display:flex;justify-content:space-between"><h2>Products</h2><button class="btn secondary" id="refresh">Refresh</button></div><input id="search" placeholder="Search products"><div id="list"></div></section></div></section></div>
 <script>
-(()=>{
- const KEY="trendaura_admin_preview_products_v1";
- const $=id=>document.getElementById(id);
- const form=$("productForm"),list=$("productList");
- let products=[];let imageData="";
- try{products=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(products))products=[]}catch{products=[]}
- const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const persist=()=>localStorage.setItem(KEY,JSON.stringify(products));
- function preview(src){$("imagePreview").innerHTML=src?'<img src="'+safe(src)+'" alt="Product preview">':"Product image preview"}
- function refresh(){
-  $("totalCount").textContent=products.length;
-  $("publishedCount").textContent=products.filter(p=>p.status==="published").length;
-  $("draftCount").textContent=products.filter(p=>p.status!=="published").length;
-  const q=$("search").value.trim().toLowerCase();
-  const shown=products.filter(p=>(p.name+" "+p.category+" "+p.description).toLowerCase().includes(q));
-  $("listCount").textContent=shown.length+" items";
-  list.innerHTML=shown.length?shown.map(p=>'<article class="item"><img class="thumb" src="'+safe(p.image||"")+'" alt="" onerror="this.style.visibility=\'hidden\'"><div><h3>'+safe(p.name)+'</h3><p>'+safe(p.category)+' · '+safe(p.store.toUpperCase())+' · '+safe(p.price||"No price")+'</p><p>'+safe(p.status)+" · "+(p.featured?"Featured":"Standard")+'</p></div><div class="itemactions"><button class="mini" data-edit="'+safe(p.id)+'" type="button">Edit</button><button class="mini del" data-delete="'+safe(p.id)+'" type="button">Delete</button></div></article>').join(""):'<div class="empty">No matching products.</div>';
- }
- function reset(){form.reset();$("editId").value="";imageData="";$("formTitle").textContent="Add a product";$("saveBtn").textContent="Save product";preview("");}
- $("imageUrl").addEventListener("input",()=>{imageData=$("imageUrl").value.trim();preview(imageData)});
- $("imageFile").addEventListener("change",e=>{
-  const file=e.target.files&&e.target.files[0];if(!file)return;
-  if(file.size>900*1024){alert("Please use an image smaller than 900 KB for this preview. Shared image storage will be added in the next stage.");e.target.value="";return}
-  const reader=new FileReader();reader.onload=()=>{imageData=String(reader.result);preview(imageData)};reader.readAsDataURL(file);
- });
- form.addEventListener("submit",e=>{
-  e.preventDefault();
-  const affiliate=$("affiliate").value.trim();
-  try{const u=new URL(affiliate);if(!["http:","https:"].includes(u.protocol))throw new Error()}catch{alert("Please enter a valid http or https affiliate link.");return}
-  const id=$("editId").value||("ta_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7));
-  const previous=products.find(p=>p.id===id);
-  const product={id,name:$("name").value.trim(),category:$("category").value,store:$("store").value,price:$("price").value.trim(),oldPrice:$("oldPrice").value.trim(),affiliate, image:imageData||previous?.image||"",description:$("description").value.trim(),status:$("status").value,featured:$("featured").value==="yes",updatedAt:new Date().toISOString()};
-  if(!product.name||!product.description){alert("Please complete the required fields.");return}
-  if(previous)products=products.map(p=>p.id===id?product:p);else products.unshift(product);
-  try{persist()}catch{alert("Browser storage is full. Use a smaller image, then save again.");return}
-  reset();refresh();
- });
- $("resetBtn").addEventListener("click",reset);
- $("search").addEventListener("input",refresh);
- list.addEventListener("click",e=>{
-  const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
-  if(edit){const p=products.find(x=>x.id===edit.dataset.edit);if(!p)return;
-   $("editId").value=p.id;$("name").value=p.name;$("category").value=p.category;$("store").value=p.store;$("price").value=p.price;$("oldPrice").value=p.oldPrice;$("affiliate").value=p.affiliate;$("description").value=p.description;$("status").value=p.status;$("featured").value=p.featured?"yes":"no";imageData=p.image||"";$("imageUrl").value=imageData.startsWith("data:")?"":imageData;preview(imageData);$("formTitle").textContent="Edit product";$("saveBtn").textContent="Update product";window.scrollTo({top:0,behavior:"smooth"});
-  }
-  if(del){const p=products.find(x=>x.id===del.dataset.delete);if(!p||!confirm('Delete "'+p.name+'"?'))return;products=products.filter(x=>x.id!==p.id);persist();refresh()}
- });
- $("exportBtn").addEventListener("click",()=>{
-  const blob=new Blob([JSON.stringify(products,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="trendaura-products-preview.json";a.click();URL.revokeObjectURL(url);
- });
- $("clearAllBtn").addEventListener("click",()=>{if(!products.length||!confirm("Delete all locally saved preview products? This cannot be undone."))return;products=[];persist();reset();refresh()});
- refresh();
-})();
-</script>
-</body></html>
+(()=>{const db=window.supabase.createClient("https://tqjetmazsdwpmgorotgz.supabase.co","sb_publishable_PISTuP1UsORwywIqp5eK-g_O_eX8GAf"),ADMIN="trendora917@gmail.com",$=x=>document.getElementById(x);let rows=[],file=null;
+const say=(id,s)=>$(id).textContent=s||"",valid=u=>{try{return ["http:","https:"].includes(new URL(u).protocol)}catch{return false}},esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function view(user){let yes=user?.email?.toLowerCase()===ADMIN;$("login").classList.toggle("hidden",yes);$("app").classList.toggle("hidden",!yes);if(yes){$("who").textContent=user.email;load()}}
+async function check(){let {data:{session}}=await db.auth.getSession();view(session?.user)}
+$("signin").onclick=async()=>{say("loginmsg","");let {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)return say("loginmsg",error.message);if(data.user.email.toLowerCase()!==ADMIN){await db.auth.signOut();return say("loginmsg","Not authorised")}view(data.user)};
+$("signup").onclick=async()=>{say("loginmsg","");if($("email").value.trim().toLowerCase()!==ADMIN)return say("loginmsg","Use the authorised email only.");if($("password").value.length<8)return say("loginmsg","Password must be at least 8 characters.");let {data,error}=await db.auth.signUp({email:ADMIN,password:$("password").value,options:{emailRedirectTo:location.origin+"/admin/"}});say("loginmsg",error?.message||(data.session?"Account created. Sign in now.":"Verification email sent. Verify your email, then sign in."))};
+$("reset").onclick=async()=>{let {error}=await db.auth.resetPasswordForEmail(ADMIN,{redirectTo:location.origin+"/admin/"});say("loginmsg",error?.message||"If the account exists, a reset email has been sent.")};
+$("logout").onclick=async()=>{await db.auth.signOut();view(null)};db.auth.onAuthStateChange((e,s)=>view(s?.user)); 
+function clear(){ $("form").reset();$("id").value="";file=null;$("preview").classList.add("hidden");$("heading").textContent="Add a product";say("formmsg","")}$("clear").onclick=clear;
+$("imagefile").onchange=e=>{file=e.target.files[0]||null;if(file&&file.size>5242880){file=null;e.target.value="";return say("formmsg","Image exceeds 5 MB")}if(file){$("preview").src=URL.createObjectURL(file);$("preview").classList.remove("hidden")}};
+$("imageurl").oninput=()=>{if($("imageurl").value){$("preview").src=$("imageurl").value;$("preview").classList.remove("hidden")}else $("preview").classList.add("hidden")};
+async function load(){let {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});if(error){$("list").textContent=error.message;return}rows=data||[];$("total").textContent=rows.length;$("pub").textContent=rows.filter(x=>x.status==="published").length;$("draft").textContent=rows.filter(x=>x.status==="draft").length;render()}
+function render(){let q=$("search").value.toLowerCase(),a=rows.filter(x=>(x.title+" "+x.category).toLowerCase().includes(q));$("list").innerHTML=a.length?a.map(x=>'<article class="item"><img class="thumb" src="'+esc(x.image_url)+'" alt=""><div><h3>'+esc(x.title)+'</h3><p>'+esc(x.category)+' · '+x.market.toUpperCase()+' · '+esc(x.price)+'</p><p>'+x.status+(x.featured?" · Featured":"")+'</p></div><div><button class="mini" data-edit="'+x.id+'">Edit</button><button class="mini" data-del="'+x.id+'">Delete</button></div></article>').join(""):"<p class=muted>No products yet.</p>"}
+$("search").oninput=render;$("refresh").onclick=load;
+$("list").onclick=async e=>{let ed=e.target.closest("[data-edit]"),del=e.target.closest("[data-del]");if(ed){let p=rows.find(x=>x.id===ed.dataset.edit);$("id").value=p.id;$("title").value=p.title;$("category").value=p.category;$("market").value=p.market;$("merchant").value=p.merchant||"";$("price").value=p.price||"";$("oldprice").value=p.compare_at_price||"";$("affiliate").value=p.affiliate_url;$("imageurl").value=p.image_url||"";$("description").value=p.description||"";$("status").value=p.status;$("featured").value=String(p.featured);$("heading").textContent="Edit product";if(p.image_url){$("preview").src=p.image_url;$("preview").classList.remove("hidden")}scrollTo({top:0,behavior:"smooth"})}if(del&&confirm("Delete this product?")){let {error}=await db.from("products").delete().eq("id",del.dataset.del);if(error)alert(error.message);else load()}};
+$("form").onsubmit=async e=>{e.preventDefault();say("formmsg","");let affiliate=$("affiliate").value.trim();if(!valid(affiliate))return say("formmsg","Enter a valid http/https affiliate link.");let {data:{user}}=await db.auth.getUser();if(user?.email?.toLowerCase()!==ADMIN)return say("formmsg","Admin sign-in required.");let image=$("imageurl").value.trim();if(file){let path=Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"-"),up=await db.storage.from("product-images").upload(path,file,{contentType:file.type});if(up.error)return say("formmsg",up.error.message);image=db.storage.from("product-images").getPublicUrl(path).data.publicUrl}let p={title:$("title").value.trim(),category:$("category").value,market:$("market").value,merchant:$("merchant").value.trim(),price:$("price").value.trim(),compare_at_price:$("oldprice").value.trim(),affiliate_url:affiliate,image_url:image,description:$("description").value.trim(),status:$("status").value,featured:$("featured").value==="true",updated_at:new Date().toISOString()},id=$("id").value,r=id?await db.from("products").update(p).eq("id",id):await db.from("products").insert(p);if(r.error)return say("formmsg",r.error.message);clear();load();alert(id?"Product updated":"Product saved")};
+check()})();
+</script></body></html>
