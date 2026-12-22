@@ -32,9 +32,24 @@ footer{background:var(--deep);color:#ffffffb3;margin-top:90px;padding:56px 0 30p
 .global-photos img{height:415px}
 @media(max-width:700px){.art.photo-grid{height:320px}.pk-photos img{height:155px}.pk-photos img:first-child{height:315px}.global-photos img{height:310px}}
 .social-links{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 24px}.social-links a{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:9px 20px;color:#fff;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;transition:.2s}.social-links a:hover{border-color:var(--gold2);color:var(--gold2);transform:translateY(-2px)}
-/* Visible faded landmark photo backgrounds on homepage */
-body{background:linear-gradient(rgba(246,242,234,.88),rgba(246,242,234,.91)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/BADSHAHI_MOSQUE_LAHORE.jpg/1600px-BADSHAHI_MOSQUE_LAHORE.jpg") center/cover fixed no-repeat}
-.hero{background:linear-gradient(rgba(20,24,28,.86),rgba(20,24,28,.91)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Big_Ben%40London.jpg/1600px-Big_Ben%40London.jpg") center/cover no-repeat}
+/* Homepage: clearly visible, softly faded landmark photographs */
+html{background:#f6f2ea}
+body{
+  min-height:100vh;
+  background-color:#f6f2ea;
+  background-image:linear-gradient(rgba(246,242,234,.70),rgba(246,242,234,.78)),url("https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/BADSHAHI_MOSQUE_LAHORE.jpg/960px-BADSHAHI_MOSQUE_LAHORE.jpg");
+  background-position:center center;
+  background-size:cover;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+}
+.hero{
+  background-image:linear-gradient(rgba(20,24,28,.70),rgba(20,24,28,.76)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Big_Ben%40London.jpg/500px-Big_Ben%40London.jpg");
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+@media(max-width:700px){body{background-attachment:scroll}}
 </style></head><body>
 <div class="bar">Pakistan · Worldwide</div>
 <header><div class="w nav"><div class="logo">TrendAura <span>Hub</span></div></div></header>
