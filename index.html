@@ -31,7 +31,11 @@ footer{background:var(--deep);color:#ffffffb3;margin-top:90px;padding:56px 0 30p
 .pk-photos img:first-child{grid-row:span 2;height:415px}
 .global-photos img{height:415px}
 @media(max-width:700px){.art.photo-grid{height:320px}.pk-photos img{height:155px}.pk-photos img:first-child{height:315px}.global-photos img{height:310px}}
-.social-links{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 24px}.social-links a{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:9px 20px;color:#fff;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;transition:.2s}.social-links a:hover{border-color:var(--gold2);color:var(--gold2);transform:translateY(-2px)}</style></head><body>
+.social-links{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 24px}.social-links a{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:9px 20px;color:#fff;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;transition:.2s}.social-links a:hover{border-color:var(--gold2);color:var(--gold2);transform:translateY(-2px)}
+/* Soft landmark photo backdrop for the homepage */
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(246,242,234,.88),rgba(246,242,234,.91)),url("https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/BADSHAHI_MOSQUE_LAHORE.jpg/960px-BADSHAHI_MOSQUE_LAHORE.jpg"),url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Big_Ben%40London.jpg/500px-Big_Ben%40London.jpg");background-size:auto,50% 100%,50% 100%;background-position:center,left center,right center;background-repeat:no-repeat}
+</style></head><body>
 <div class="bar">Pakistan · Worldwide</div>
 <header><div class="w nav"><div class="logo">TrendAura <span>Hub</span></div></div></header>
 <main><div class="hero"><div class="w"><p class="eyebrow">The world of refined living</p><h1>Elegance in<br><em>every choice.</em></h1><p class="lead" style="margin:24px auto 0">Fashion, beauty, technology and home finds, with a store designed for where you live.</p>
