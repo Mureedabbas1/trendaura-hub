@@ -106,6 +106,26 @@ footer{background:var(--deep);color:#ffffffb3;margin-top:90px;padding:56px 0 30p
 #productGrid .product-card .btn{margin-top:6px;padding:8px 10px;font-size:9px;letter-spacing:1px}
 @media(max-width:1100px){#productGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){#productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#productGrid .product-main{height:115px}}
+/* Compact Pakistan product cards */
+#productGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:stretch}
+#productGrid .product-card{padding:8px;border-radius:11px;overflow:hidden;cursor:pointer}
+#productGrid .product-gallery{margin:-8px -8px 8px;padding:5px}
+#productGrid .product-main{height:125px}
+#productGrid .product-thumbs{gap:4px;margin-top:5px}
+#productGrid .product-thumb{flex:0 0 32px;width:32px;height:32px;padding:2px}
+#productGrid .product-card h3{font-size:17px;line-height:1.12;margin:4px 0}
+#productGrid .product-card .eyebrow{font-size:9px;letter-spacing:1.4px;margin:4px 0}
+#productGrid .product-card p{font-size:11px;line-height:1.4;margin:5px 0}
+#productGrid .price-now{font-size:15px}
+#productGrid .price-was{font-size:11px}
+#productGrid .discount-badge{font-size:10px;padding:2px 6px}
+#productGrid .product-details{margin:6px 0 8px;padding-top:5px}
+#productGrid .product-details summary{font-size:11px}
+#productGrid .product-details p{font-size:11px}
+#productGrid .product-card .btn{margin-top:6px;padding:8px 10px;font-size:9px;letter-spacing:1px}
+#productGrid .product-card[data-detail-url]:focus-visible{outline:2px solid #b8913f;outline-offset:3px}
+@media(max-width:1100px){#productGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){#productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#productGrid .product-main{height:115px}}
 </style></head><body>
 <div class="bar">Curated for Pakistan · Karachi · Lahore · Islamabad · Peshawar · Quetta</div>
 <header><div class="w nav"><a class="logo" href="/">TrendAura <span>Hub</span></a><nav class="links"><a href="#categories">Categories</a><a href="#edit">The Edit</a><a href="#discover">Discover</a><a href="#advice">Advice</a></nav><a href="/">Home</a></div></header>
@@ -136,9 +156,9 @@ function money(value,currency){const s=String(value||"").trim();if(!s)return "";
 function priceHtml(p){const currency=p.market==="pk"?"PKR ":"$";const now=Number(String(p.price||"").replace(/[^0-9.]/g,""));const was=Number(String(p.compare_at_price||"").replace(/[^0-9.]/g,""));const current=money(p.price,currency);if(!current)return '<p class="price-unavailable">Check retailer for price</p>';if(was>now&&now>0){const pct=Math.round((was-now)/was*100),saved=was-now;return '<div class="discount-line"><span class="price-now">'+esc(current)+'</span><span class="price-was">'+esc(money(p.compare_at_price,currency))+'</span><span class="discount-badge">'+pct+'% OFF</span></div><p class="saving-line">You save '+currency+saved.toFixed(2)+'</p>'}return '<p class="discount-line"><span class="price-now">'+esc(current)+'</span></p>'}
 function render(){
  const t=q.value.toLowerCase(),list=products.filter(p=>(!cat.value||p.category===cat.value)&&(p.title+" "+(p.description||"")).toLowerCase().includes(t));
- grid.innerHTML=list.length?list.map((p,i)=>{const imgs=images(p),main=imgs[0]||"";return '<article class="card product-card"><div class="product-gallery" data-product="'+i+'"><img class="product-main" src="'+esc(main)+'" alt="'+esc(p.title)+'" loading="lazy">'+(imgs.length>1?'<div class="product-thumbs">'+imgs.map((u,n)=>'<button type="button" class="product-thumb '+(n===0?'active':'')+'" data-photo="'+n+'" aria-label="Show photo '+(n+1)+'"><img src="'+esc(u)+'" alt=""></button>').join("")+'</div>':'')+'</div><p class="eyebrow">'+esc(p.category)+'</p><h3>'+esc(p.title)+'</h3>'+(p.description?'<details class="product-details"><summary>View full details</summary><p>'+esc(p.description)+'</p></details>':'<p>Discover this find at the retailer.</p>')+priceHtml(p)+'<a class="btn fill" href="'+esc(/^https?:/.test(p.affiliate_url||"")?p.affiliate_url:"#")+'" target="_blank" rel="noopener sponsored">Shop now</a></article>'}).join(""):'<div class="empty"><p>No products found in this collection yet.</p></div>';
+ grid.innerHTML=list.length?list.map((p,i)=>{const imgs=images(p),main=imgs[0]||"",pageUrl=({"fda555d9-a592-4018-be71-7e1627b3d593":"/pk/imperial-horse-wallet-for-men-bifold-card-holder/","cf98c865-ae51-482e-9c00-93deba8dfeb5":"/pk/ladies-leather-bag-set-with-free-necklace-nails/"})[p.id]||"";return '<article class="card product-card" '+(pageUrl?'data-detail-url="'+pageUrl+'" tabindex="0" role="link" aria-label="Open '+esc(p.title)+'"':'')+'><div class="product-gallery" data-product="'+i+'"><img class="product-main" src="'+esc(main)+'" alt="'+esc(p.title)+'" loading="lazy">'+(imgs.length>1?'<div class="product-thumbs">'+imgs.map((u,n)=>'<button type="button" class="product-thumb '+(n===0?'active':'')+'" data-photo="'+n+'" aria-label="Show photo '+(n+1)+'"><img src="'+esc(u)+'" alt=""></button>').join("")+'</div>':'')+'</div><p class="eyebrow">'+esc(p.category)+'</p><h3>'+esc(p.title)+'</h3>'+(p.description?'<details class="product-details"><summary>View full details</summary><p>'+esc(p.description)+'</p></details>':'<p>Discover this find at the retailer.</p>')+priceHtml(p)+'<a class="btn fill" href="'+esc(/^https?:/.test(p.affiliate_url||"")?p.affiliate_url:"#")+'" target="_blank" rel="noopener sponsored">Shop now</a></article>'}).join(""):'<div class="empty"><p>No products found in this collection yet.</p></div>';
 }
-grid.addEventListener("click",e=>{const b=e.target.closest("[data-photo]");if(!b)return;const g=b.closest(".product-gallery"),p=products[Number(g.dataset.product)],url=images(p)[Number(b.dataset.photo)];g.querySelector(".product-main").src=url;g.querySelectorAll(".product-thumb").forEach(x=>x.classList.toggle("active",x===b))});
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-photo]");if(b){const g=b.closest(".product-gallery"),p=products[Number(g.dataset.product)],url=images(p)[Number(b.dataset.photo)];g.querySelector(".product-main").src=url;g.querySelectorAll(".product-thumb").forEach(x=>x.classList.toggle("active",x===b));return}if(e.target.closest("a,button,summary"))return;const card=e.target.closest("[data-detail-url]");if(card)window.open(card.dataset.detailUrl,"_blank","noopener,noreferrer")});grid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-detail-url]")){e.preventDefault();window.open(e.target.dataset.detailUrl,"_blank","noopener,noreferrer")}});
 function pick(c){cat.value=c;render();document.getElementById("discover").scrollIntoView()}
 q.addEventListener("input",render);cat.addEventListener("change",render);
 async function loadProducts(){grid.innerHTML='<div class="empty"><p>Loading selected finds…</p></div>';const {data,error}=await db.from("products").select("id,title,category,market,price,compare_at_price,affiliate_url,image_url,image_urls,description,featured").eq("market","pk").eq("status","published").order("created_at",{ascending:false});if(error){grid.innerHTML='<div class="empty"><p>Products are temporarily unavailable. Please check back soon.</p></div>';return}products=data||[];render()}
