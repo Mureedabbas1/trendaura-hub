@@ -110,7 +110,7 @@ const grid=document.getElementById("productGrid"),q=document.getElementById("q")
 let products=[];
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function images(p){let a=Array.isArray(p.image_urls)?p.image_urls.filter(Boolean):[];if(!a.length&&p.image_url)a=[p.image_url];return a.slice(0,5)}
-function money(value,currency){const s=String(value||"").trim();if(!s)return "";if(currency==="$"&&s.startsWith("$"))return s;if(currency==="PKR "&&/^PKR\\s*/i.test(s))return s;return currency+s}
+function money(value,currency){const s=String(value||"").trim();if(!s)return "";if(currency==="$"&&s.startsWith("$"))return s;if(currency==="PKR "&&/^PKR\s*/i.test(s))return s;return currency+s}
 function priceHtml(p){const currency=p.market==="pk"?"PKR ":"$";const now=Number(String(p.price||"").replace(/[^0-9.]/g,""));const was=Number(String(p.compare_at_price||"").replace(/[^0-9.]/g,""));const current=money(p.price,currency);if(!current)return '<p class="price-unavailable">Check retailer for price</p>';if(was>now&&now>0){const pct=Math.round((was-now)/was*100),saved=was-now;return '<div class="discount-line"><span class="price-now">'+esc(current)+'</span><span class="price-was">'+esc(money(p.compare_at_price,currency))+'</span><span class="discount-badge">'+pct+'% OFF</span></div><p class="saving-line">You save '+currency+saved.toFixed(2)+'</p>'}return '<p class="discount-line"><span class="price-now">'+esc(current)+'</span></p>'}
 function render(){
  const t=q.value.toLowerCase(),list=products.filter(p=>(!cat.value||p.category===cat.value)&&(p.title+" "+(p.description||"")).toLowerCase().includes(t));
