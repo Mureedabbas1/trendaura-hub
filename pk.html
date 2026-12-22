@@ -59,6 +59,20 @@ footer{background:var(--deep);color:#ffffffb3;margin-top:90px;padding:56px 0 30p
 @media(max-width:560px){.product-main{height:210px}.product-thumb{flex-basis:46px;width:46px;height:46px}}
 
 .product-details{margin:10px 0 14px;border-top:1px solid var(--line);padding-top:8px}.product-details summary{cursor:pointer;color:var(--gold);font-size:13px;letter-spacing:.5px;font-weight:500;list-style:none}.product-details summary::-webkit-details-marker{display:none}.product-details summary:after{content:"＋";float:right}.product-details[open] summary:after{content:"−"}.product-details p{white-space:pre-line;line-height:1.65;color:var(--muted);font-size:13px;margin:9px 0 0}
+
+/* Smaller, denser product cards on both storefronts */
+#productGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}
+#productGrid .product-card{padding:11px;border-radius:14px}
+#productGrid .product-gallery{margin:-11px -11px 12px;padding:8px}
+#productGrid .product-main{height:175px}
+#productGrid .product-card h3{font-size:21px;line-height:1.18}
+#productGrid .product-card .eyebrow{font-size:10px;letter-spacing:2px;margin-bottom:8px}
+#productGrid .product-card p{font-size:13px}
+#productGrid .price-now{font-size:18px}
+#productGrid .product-thumb{flex-basis:42px;width:42px;height:42px}
+#productGrid .product-card .btn{padding:11px 16px;font-size:10px;letter-spacing:1.5px}
+@media(max-width:1000px){#productGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){#productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#productGrid .product-main{height:145px}#productGrid .product-card{padding:9px}#productGrid .product-gallery{margin:-9px -9px 10px;padding:6px}#productGrid .product-card h3{font-size:18px}#productGrid .product-card .btn{padding:10px 11px;font-size:9px;letter-spacing:1px}}
 </style></head><body>
 <div class="bar">Curated for Pakistan · Karachi · Lahore · Islamabad · Peshawar · Quetta</div>
 <header><div class="w nav"><a class="logo" href="/">TrendAura <span>Hub</span></a><nav class="links"><a href="#categories">Categories</a><a href="#edit">The Edit</a><a href="#discover">Discover</a><a href="#advice">Advice</a></nav><a href="/">Home</a></div></header>
