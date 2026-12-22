@@ -149,7 +149,7 @@ if("serviceWorker" in navigator){
  const {data,error}=await db.from("products").select("id,title,category,price,affiliate_url,image_url,image_urls,description").eq("market","global").eq("status","published").order("created_at",{ascending:false}).limit(8);
  if(error){host.innerHTML='<div class="home-product-empty">Global products are temporarily unavailable. Please visit the Global collection.</div>';return}
  if(!data||!data.length){host.innerHTML='<div class="home-product-empty">New Global finds are coming soon.</div>';return}
- host.innerHTML=data.map(p=>{const pics=Array.isArray(p.image_urls)?p.image_urls.filter(Boolean):[];const img=pics[0]||p.image_url||"";const href=/^https?:/.test(p.affiliate_url||"")?p.affiliate_url:"/global/";return '<article class="home-product"><a href="/global/"><img src="'+esc(img)+'" alt="'+esc(p.title)+'" loading="lazy"></a><p>'+esc(p.category||"Global find")+'</p><h3>'+esc(p.title)+'</h3><p>'+esc(p.price||"")+'</p><a class="btn fill" href="'+esc(href)+'" target="_blank" rel="noopener sponsored">Shop now</a></article>'}).join("");
+ host.innerHTML=data.map(p=>{const pics=Array.isArray(p.image_urls)?p.image_urls.filter(Boolean):[];const img=pics[0]||p.image_url||"";const detail=p.id==="af4e27c6-9cd3-45af-b3f7-1160233e8560"?"/global/toucan-3d-scanner/":"/global/";const href=/^https?:/.test(p.affiliate_url||"")?p.affiliate_url:"/global/";return '<article class="home-product"><a href="'+detail+'"><img src="'+esc(img)+'" alt="'+esc(p.title)+'" loading="lazy"></a><p>'+esc(p.category||"Global find")+'</p><h3>'+esc(p.title)+'</h3><p>'+esc(p.price||"")+'</p><a class="btn fill" href="'+esc(href)+'" target="_blank" rel="noopener sponsored">Shop now</a></article>'}).join("");
 })();
 </script>
 
