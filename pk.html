@@ -52,6 +52,9 @@ footer{background:var(--deep);color:#ffffffb3;margin-top:90px;padding:56px 0 30p
 .hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 80% 20%,var(--deep2),var(--deep) 65%)}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(90deg,rgba(6,47,36,.88),rgba(6,47,36,.52)),url('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/BADSHAHI_MOSQUE_LAHORE.jpg/960px-BADSHAHI_MOSQUE_LAHORE.jpg'),url('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/The_Faisal_Mosque_Islamabad.jpg/960px-The_Faisal_Mosque_Islamabad.jpg'),url('https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Hanna_lake_quetta.jpg/960px-Hanna_lake_quetta.jpg');background-size:cover,34% 100%,34% 100%,34% 100%;background-position:center,left center,center center,right center;background-repeat:no-repeat}
 @media(max-width:650px){.hero:before{opacity:.16;background-size:cover,50% 100%,50% 100%,50% 100%;background-position:center,left center,center center,right center}}
+</style><style>
+.product-card{padding:14px;overflow:hidden}.product-gallery{margin:-14px -14px 18px;background:#f0eee8;padding:10px}.product-main{display:block;width:100%;height:245px;object-fit:contain;background:#fff;border-radius:10px}.product-thumbs{display:flex;gap:7px;overflow-x:auto;margin-top:9px}.product-thumb{flex:0 0 52px;width:52px;height:52px;padding:3px;border:1px solid #d8d2c4;background:#fff;border-radius:7px;cursor:pointer}.product-thumb.active{border:2px solid var(--gold)}.product-thumb img{width:100%;height:100%;object-fit:cover;border-radius:4px}.product-card .btn{margin-top:10px}.product-card h3{font-size:25px}
+@media(max-width:560px){.product-main{height:210px}.product-thumb{flex-basis:46px;width:46px;height:46px}}
 </style></head><body>
 <div class="bar">Curated for Pakistan · Karachi · Lahore · Islamabad · Peshawar · Quetta</div>
 <header><div class="w nav"><a class="logo" href="/">TrendAura <span>Hub</span></a><nav class="links"><a href="#categories">Categories</a><a href="#edit">The Edit</a><a href="#discover">Discover</a><a href="#advice">Advice</a></nav><a href="/">Home</a></div></header>
@@ -71,15 +74,20 @@ footer{background:var(--deep);color:#ffffffb3;margin-top:90px;padding:56px 0 30p
 <a href="https://www.facebook.com/profile.php?id=61597368552927" target="_blank" rel="noopener noreferrer">Facebook</a>
 <a href="https://www.tiktok.com/@trendora2929" target="_blank" rel="noopener noreferrer">TikTok</a>
 </div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"></script>
 <script>
-// Add real products here: {name:"",category:"Tech",price:"",desc:"",link:"https://..."}
-const products=[];
+const db=window.supabase.createClient("https://tqjetmazsdwpmgorotgz.supabase.co","sb_publishable_PISTuP1UsORwywIqp5eK-g_O_eX8GAf");
 const grid=document.getElementById("productGrid"),q=document.getElementById("q"),cat=document.getElementById("cat");
+let products=[];
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){if(!products.length){document.querySelector(".tools").style.display="none";grid.innerHTML='<div class="empty"><h3>Our first edit is being curated</h3><p>Meanwhile, explore our <a href="/guides.html"><u>shopping guides</u></a>.</p></div>';return}
-const t=q.value.toLowerCase(),list=products.filter(p=>(!cat.value||p.category===cat.value)&&(p.name+" "+p.desc).toLowerCase().includes(t));
-grid.innerHTML=list.length?list.map(p=>'<article class="card"><p class="eyebrow">'+esc(p.category)+'</p><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p><p><b>'+esc(p.price)+'</b></p><a href="'+esc(/^https?:/.test(p.link)?p.link:"#")+'" target="_blank" rel="noopener sponsored">Shop now</a></article>').join(""):'<div class="empty"><p>Nothing matches your search.</p></div>'}
+function images(p){let a=Array.isArray(p.image_urls)?p.image_urls.filter(Boolean):[];if(!a.length&&p.image_url)a=[p.image_url];return a.slice(0,5)}
+function render(){
+ const t=q.value.toLowerCase(),list=products.filter(p=>(!cat.value||p.category===cat.value)&&(p.title+" "+(p.description||"")).toLowerCase().includes(t));
+ grid.innerHTML=list.length?list.map((p,i)=>{const imgs=images(p),main=imgs[0]||"";return '<article class="card product-card"><div class="product-gallery" data-product="'+i+'"><img class="product-main" src="'+esc(main)+'" alt="'+esc(p.title)+'" loading="lazy">'+(imgs.length>1?'<div class="product-thumbs">'+imgs.map((u,n)=>'<button type="button" class="product-thumb '+(n===0?'active':'')+'" data-photo="'+n+'" aria-label="Show photo '+(n+1)+'"><img src="'+esc(u)+'" alt=""></button>').join("")+'</div>':'')+'</div><p class="eyebrow">'+esc(p.category)+'</p><h3>'+esc(p.title)+'</h3><p>'+esc(p.description||"Discover this find at the retailer.")+'</p><p><b>'+esc(p.price||"")+'</b></p><a class="btn fill" href="'+esc(/^https?:/.test(p.affiliate_url||"")?p.affiliate_url:"#")+'" target="_blank" rel="noopener sponsored">Shop now</a></article>'}).join(""):'<div class="empty"><p>No products found in this collection yet.</p></div>';
+}
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-photo]");if(!b)return;const g=b.closest(".product-gallery"),p=products[Number(g.dataset.product)],url=images(p)[Number(b.dataset.photo)];g.querySelector(".product-main").src=url;g.querySelectorAll(".product-thumb").forEach(x=>x.classList.toggle("active",x===b))});
 function pick(c){cat.value=c;render();document.getElementById("discover").scrollIntoView()}
-function tab(i){document.querySelectorAll("[data-panel]").forEach(e=>e.hidden=e.dataset.panel!=i);document.querySelectorAll(".tabs button").forEach((b,n)=>b.setAttribute("aria-pressed",n==i))}
-q.addEventListener("input",render);cat.addEventListener("change",render);render();
+q.addEventListener("input",render);cat.addEventListener("change",render);
+async function loadProducts(){grid.innerHTML='<div class="empty"><p>Loading selected finds…</p></div>';const {data,error}=await db.from("products").select("id,title,category,market,price,affiliate_url,image_url,image_urls,description,featured").eq("market","pk").eq("status","published").order("created_at",{ascending:false});if(error){grid.innerHTML='<div class="empty"><p>Products are temporarily unavailable. Please check back soon.</p></div>';return}products=data||[];render()}
+loadProducts();
 </script></body></html>
