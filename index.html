@@ -73,10 +73,37 @@ body{
 <article class="card"><h3>Local advice</h3><p>Each store explains what to check before ordering in your country.</p></article>
 <article class="card"><h3>Open about links</h3><p>Some links may earn us a commission. Read the affiliate disclosure in our site policies.</p></article>
 <article class="card"><h3>Shopping guides</h3><p>Compare cost, sellers and returns. Explore our shopping guidance in the store pages.</p></article></div></section></main>
-<footer><div class="w"><div class="logo">TrendAura <span>Hub</span></div><p>Refined finds for everyday living.</p><div class="fine">© 2026 TrendAura Hub. Some links may be affiliate links. We may earn a commission at no extra cost to you.</div></div><div class="social-links" aria-label="Follow TrendAura Hub">
+<footer><div class="w"><div class="logo">TrendAura <span>Hub</span></div><p>Refined finds for everyday living.</p><div class="fine">© 2026 TrendAura Hub. Some links may be affiliate links. We may earn a commission at no extra cost to you.</div>
+<button id="install-app" class="btn fill" type="button" hidden style="margin-top:18px;cursor:pointer">Install TrendAura App</button></div><div class="social-links" aria-label="Follow TrendAura Hub">
 <a href="https://www.instagram.com/trendaurahub29/" target="_blank" rel="noopener noreferrer">Instagram</a>
 <a href="https://www.facebook.com/profile.php?id=61597368552927" target="_blank" rel="noopener noreferrer">Facebook</a>
 <a href="https://www.tiktok.com/@trendora2929" target="_blank" rel="noopener noreferrer">TikTok</a>
 </div></footer>
-<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>
+<script>
+let deferredInstallPrompt=null;
+const installButton=document.getElementById("install-app");
+window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  deferredInstallPrompt=event;
+  if(installButton) installButton.hidden=false;
+});
+if(installButton){
+ installButton.addEventListener("click",async()=>{
+  if(!deferredInstallPrompt)return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  installButton.hidden=true;
+ });
+}
+window.addEventListener("appinstalled",()=>{
+ if(installButton)installButton.hidden=true;
+});
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("/sw.js",{scope:"/"})
+   .catch(error=>console.error("PWA service worker registration failed",error));
+ });
+}
+</script>
 </body></html>
