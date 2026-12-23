@@ -22,11 +22,41 @@ h2{font:600 28px 'Cormorant Garamond',serif;margin:0 0 14px}.grid{display:grid;g
 footer{background:var(--navy);color:#ffffffa8;text-align:center;padding:32px 12px;font-size:13px}footer a{color:var(--gold)}
 @media(max-width:720px){.navlinks{gap:12px;font-size:10px}.stats{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr}}
 @media(max-width:520px){.nav{min-height:70px}.logo{font-size:25px}.navlinks a:first-child{display:none}.panel{padding:17px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.product{grid-template-columns:62px 1fr}.product img{width:62px;height:62px}}
+
+/* Premium member portal refresh */
+body{background:radial-gradient(circle at 12% 8%,#eee5d2 0,transparent 28%),linear-gradient(135deg,#f8f5ef,#eee8dc)}
+.top{background:#0a1422;padding:11px;font-size:10px;letter-spacing:2.5px}
+header{background:linear-gradient(110deg,#0a1422,#1b2a3d);box-shadow:0 8px 30px #0b172522}
+.nav{min-height:88px}.logo{font-size:34px;letter-spacing:.2px}
+.navlinks a{transition:color .2s}.navlinks a:hover{color:var(--gold)}
+main{padding:52px 0 84px}
+.intro{max-width:790px;margin:0 auto 34px}
+.intro .eyebrow{display:inline-block;border:1px solid #c6a66b66;background:#fffaf0;padding:7px 14px;border-radius:99px;font-size:10px}
+.intro h1{font-size:clamp(42px,6vw,66px);letter-spacing:-.7px;color:#142235}
+.intro p{font-size:15px;line-height:1.85}
+.auth{max-width:760px;padding:0;overflow:hidden;display:grid;grid-template-columns:.88fr 1.12fr;border:1px solid #d8c9a8;border-radius:24px;box-shadow:0 24px 70px #17243d18;background:#fffefa}
+.auth:before{content:"DISCOVER · SHARE · EARN\A\A Your space to reach a wider audience.\A\A 50 FREE PRODUCT LISTINGS";white-space:pre-line;display:flex;flex-direction:column;justify-content:center;padding:42px 32px;background:radial-gradient(circle at 90% 8%,#d9bd8030,transparent 30%),linear-gradient(145deg,#0c1929,#22344a);color:#fff;font:600 28px/1.5 'Cormorant Garamond',serif;letter-spacing:.6px}
+.auth form{padding:34px 34px 38px}
+.tabs{padding:24px 28px 0;margin:0}.tabs button{padding:13px;border-radius:11px;transition:.2s}
+.field{gap:8px}.field label{font-size:10px;letter-spacing:1px;color:#6b604d}
+input,select,textarea{border:1px solid #e4ddcf;border-radius:11px;padding:14px 15px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#b9985d;box-shadow:0 0 0 3px #d9bd8028}
+.btn{border-radius:11px;padding:14px 20px;box-shadow:0 7px 16px #101a281c;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 20px #101a2828}
+.btn.light{box-shadow:none;border:1px solid #e5dece}
+#loginForm .btn,#signupForm .btn{margin-top:8px}
+#forgot{margin-left:8px}
+.panel{border-radius:20px;box-shadow:0 14px 38px #17243d0c}
+.stat{border:1px solid #d9bd8033}
+.limit{background:linear-gradient(110deg,#fbf7ed,#fffdf8);border-radius:14px}
+footer{background:linear-gradient(110deg,#091421,#1a2a3d)}
+@media(max-width:720px){.auth{grid-template-columns:1fr}.auth:before{min-height:185px;padding:24px 26px;font-size:24px}.auth form{padding:24px}.tabs{padding:18px 18px 0}.intro h1{font-size:42px}main{padding-top:34px}}
+@media(max-width:520px){.nav{min-height:70px}.logo{font-size:27px}.intro p{font-size:14px}#forgot{margin-left:0;margin-top:8px}}
 </style></head><body>
 <div class="top">✦ Join the discovery · Free member listings ✦</div>
 <header><div class="wrap nav"><a class="logo" href="/">TrendAura <span>Hub</span></a><nav class="navlinks"><a href="/">Home</a><a href="/global/">Global Store</a><a href="/pk/">Pakistan Store</a></nav></div></header>
 <main class="wrap">
-<div class="intro"><p class="eyebrow">TrendAura Hub Community</p><h1>Your products. Your audience. Your commission.</h1><p>Create a free member account, add your own affiliate products and share their TrendAura pages. You keep the affiliate commission paid by your own network.</p></div>
+<div class="intro"><p class="eyebrow">✦ THE TRENDAURA MEMBER CLUB ✦</p><h1>Turn your finds into discoveries.</h1><p>Join the community, showcase products you love, and reach shoppers around the world. Your affiliate network pays your commission directly to you.</p></div>
 <section id="authPanel" class="panel auth">
 <div class="tabs"><button id="loginTab" class="active" type="button">Log in</button><button id="signupTab" type="button">Create free account</button></div>
 <form id="loginForm"><div class="field"><label>Email</label><input id="loginEmail" type="email" required autocomplete="email"></div><div class="field" style="margin-top:12px"><label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password"></div><p id="loginMsg" class="msg"></p><button class="btn" type="submit">Log in</button><button id="forgot" class="btn light" type="button">Forgot password?</button></form>
