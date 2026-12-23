@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Details | TrendAura Hub</title><meta name="description" content="Discover curated finds at TrendAura Hub.">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://trendaurahub.store/product.html">
+<meta property="og:type" content="product"><meta property="og:site_name" content="TrendAura Hub"><meta property="og:title" content="Discover Something New | TrendAura Hub"><meta property="og:description" content="Explore Random. Discover Something. Buy What You Love."><meta property="og:image" content="https://trendaurahub.store/trendaura-logo.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://trendaurahub.store/trendaura-logo.jpg">
+<link rel="icon" href="/trendaura-logo.jpg" type="image/jpeg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2ec;--surface:#fffefa;--ink:#172033;--muted:#687184;--navy:#0b1424;--gold:#dcc48e;--line:#e5ddcf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Jost,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,92%);margin:auto}
+.top{background:var(--navy);color:var(--gold);text-align:center;padding:9px 12px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+header{background:#101a2c;color:white;padding:18px 0;border-bottom:1px solid #dcc48e55}.nav{display:flex;justify-content:space-between;align-items:center;gap:15px}.logo{font:600 30px 'Cormorant Garamond',serif}.logo span{color:var(--gold)}.nav a:last-child{font-size:13px;color:var(--gold)}
+main{padding:38px 0 70px}.crumb{font-size:13px;color:var(--muted);margin-bottom:22px}.crumb a{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}.photo{background:white;border:1px solid var(--line);border-radius:18px;padding:14px}.main-photo{display:block;width:100%;height:390px;object-fit:contain}.thumbs{display:flex;gap:8px;overflow:auto;margin-top:12px}.thumbs button{border:1px solid var(--line);background:white;border-radius:8px;padding:3px;flex:0 0 64px;height:64px;cursor:pointer}.thumbs img{width:100%;height:100%;object-fit:cover}
+.eyebrow{color:#99763b;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:600}h1,h2{font-family:'Cormorant Garamond',serif;line-height:1.12}h1{font-size:clamp(38px,5vw,58px);margin:10px 0}h2{font-size:32px}.lead{color:var(--muted);font-size:16px;white-space:pre-line}.price{font-size:28px;font-weight:700;margin:18px 0}.was{text-decoration:line-through;color:#858585;font-size:17px;margin-left:10px}.btn{display:inline-block;background:var(--gold);color:#111a29;padding:14px 24px;border-radius:3px;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}.note{font-size:12px;color:var(--muted);margin-top:14px}section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:24px}footer{background:var(--navy);color:#ffffffb5;text-align:center;padding:32px 15px;font-size:13px}footer a{color:var(--gold)}
+.state{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center}.hidden{display:none!important}
+@media(max-width:760px){main{padding:24px 0 48px}.hero{grid-template-columns:1fr;gap:22px}.main-photo{height:300px}h1{font-size:40px}section{padding:20px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"></script></head>
+<body><div class="top">TrendAura Hub · Random Shopping Is The New Trend</div>
+<header><div class="wrap nav"><a class="logo" href="/">TrendAura <span>Hub</span></a><a id="backLink" href="/global/">← Back to collection</a></div></header>
+<main class="wrap"><div class="crumb"><a href="/">Home</a> / <span id="marketCrumb">Collection</span> / <span id="crumbTitle">Product</span></div>
+<div id="loading" class="state">Loading product details…</div><div id="missing" class="state hidden">This product could not be found. <a href="/">Return to TrendAura Hub</a></div>
+<div id="content" class="hidden"><div class="hero"><div class="photo"><img id="mainImage" class="main-photo" alt=""><div id="thumbs" class="thumbs"></div></div><div><p id="category" class="eyebrow"></p><h1 id="title"></h1><p id="description" class="lead"></p><div id="price" class="price"></div><a id="shop" class="btn" target="_blank" rel="noopener sponsored">Shop Now</a><p class="note">Retailer confirms final price, availability, delivery, warranty and returns. TrendAura Hub may earn a commission from qualifying purchases at no extra cost to you.</p></div></div><section><p class="eyebrow">TrendAura Hub</p><h2>Discover Something New</h2><p id="detailsText">Explore Random. Discover Something. Buy What You Love.</p></section></div></main>
+<footer><a href="/">TrendAura Hub</a><p>Explore Random. Discover Something. Buy What You Love.</p></footer>
+<script>
+(async()=>{
+ const id=new URLSearchParams(location.search).get("id");if(!id){document.getElementById("loading").classList.add("hidden");document.getElementById("missing").classList.remove("hidden");return}
+ const db=window.supabase.createClient("https://tqjetmazsdwpmgorotgz.supabase.co","sb_publishable_PISTuP1UsORwywIqp5eK-g_O_X8GAf");
+ const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const {data:p,error}=await db.from("products").select("id,title,category,market,price,compare_at_price,affiliate_url,image_url,image_urls,description,status").eq("id",id).eq("status","published").maybeSingle();
+ if(error||!p){document.getElementById("loading").classList.add("hidden");document.getElementById("missing").classList.remove("hidden");return}
+ const imgs=(Array.isArray(p.image_urls)?p.image_urls.filter(Boolean):[]);if(p.image_url&&!imgs.includes(p.image_url))imgs.unshift(p.image_url);const main=imgs[0]||"";
+ const currency=p.market==="pk"?"PKR ":"$";const price=String(p.price||"").trim();const old=String(p.compare_at_price||"").trim();
+ document.getElementById("loading").classList.add("hidden");document.getElementById("content").classList.remove("hidden");
+ document.getElementById("marketCrumb").textContent=p.market==="pk"?"Pakistan":"Global";document.getElementById("backLink").href=p.market==="pk"?"/pk/":"/global/";
+ document.getElementById("backLink").textContent=p.market==="pk"?"← Pakistan Collection":"← Global Collection";
+ document.getElementById("crumbTitle").textContent=p.title||"Product";document.getElementById("category").textContent=p.category||"Featured find";
+ document.getElementById("title").textContent=p.title||"Discover this find";document.getElementById("description").textContent=p.description||"Discover this product and view the retailer's latest details.";
+ document.getElementById("mainImage").src=main;document.getElementById("mainImage").alt=p.title||"Product image";
+ document.getElementById("thumbs").innerHTML=imgs.slice(1).map((u,i)=>'<button type="button" aria-label="Show product image '+(i+2)+'"><img src="'+esc(u)+'" alt=""></button>').join("");
+ document.querySelectorAll("#thumbs button").forEach((b,i)=>b.addEventListener("click",()=>document.getElementById("mainImage").src=imgs[i+1]));
+ const shown=price?(currency+price.replace(/^(PKR\s*|\$)/,"")):"Check retailer for price";
+ document.getElementById("price").innerHTML=esc(shown)+(old?'<span class="was">'+esc(currency+old.replace(/^(PKR\s*|\$)/,""))+'</span>':"");
+ const shop=document.getElementById("shop");if(/^https?:/.test(p.affiliate_url||""))shop.href=p.affiliate_url;else shop.classList.add("hidden");
+ document.getElementById("detailsText").textContent=p.description||"Explore Random. Discover Something. Buy What You Love.";
+ document.title=(p.title||"Product")+" | TrendAura Hub";
+ const desc=(p.description||"Discover this find at TrendAura Hub.").slice(0,300),image=main||"https://trendaurahub.store/trendaura-logo.jpg",canonical=location.origin+"/product.html?id="+encodeURIComponent(p.id);
+ document.querySelector('meta[name="description"]').content=desc;document.querySelector('link[rel="canonical"]').href=canonical;
+ document.querySelector('meta[property="og:title"]').content=(p.title||"Product")+" | TrendAura Hub";document.querySelector('meta[property="og:description"]').content=desc;document.querySelector('meta[property="og:image"]').content=image;
+ document.querySelector('meta[name="twitter:image"]').content=image;document.querySelector('meta[name="twitter:card"]').content="summary_large_image";
+ const schema={"@context":"https://schema.org","@type":"Product","name":p.title,"image":imgs,"description":desc,"category":p.category,"offers":{"@type":"Offer","url":p.affiliate_url||canonical,"price":price.replace(/[^0-9.]/g,""),"priceCurrency":p.market==="pk"?"PKR":"USD","availability":"https://schema.org/InStock"}};
+ const ld=document.createElement("script");ld.type="application/ld+json";ld.textContent=JSON.stringify(schema);document.head.appendChild(ld);
+})();
+</script></body></html>
