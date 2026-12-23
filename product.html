@@ -21,21 +21,21 @@ main{padding:38px 0 70px}.crumb{font-size:13px;color:var(--muted);margin-bottom:
 <header><div class="wrap nav"><a class="logo" href="/">TrendAura <span>Hub</span></a><a id="backLink" href="/global/">← Back to collection</a></div></header>
 <main class="wrap"><div class="crumb"><a href="/">Home</a> / <span id="marketCrumb">Collection</span> / <span id="crumbTitle">Product</span></div>
 <div id="loading" class="state">Loading product details…</div><div id="missing" class="state hidden">This product could not be found. <a href="/">Return to TrendAura Hub</a></div>
-<div id="content" class="hidden"><div class="hero"><div class="photo"><img id="mainImage" class="main-photo" alt=""><div id="thumbs" class="thumbs"></div></div><div><p id="category" class="eyebrow"></p><h1 id="title"></h1><p id="description" class="lead"></p><div id="price" class="price"></div><a id="shop" class="btn" target="_blank" rel="noopener sponsored">Shop Now</a><p class="note">Retailer confirms final price, availability, delivery, warranty and returns. TrendAura Hub may earn a commission from qualifying purchases at no extra cost to you.</p></div></div><section><p class="eyebrow">TrendAura Hub</p><h2>Discover Something New</h2><p id="detailsText">Explore Random. Discover Something. Buy What You Love.</p></section></div></main>
+<div id="content" class="hidden"><div class="hero"><div class="photo"><img id="mainImage" class="main-photo" alt=""><div id="thumbs" class="thumbs"></div></div><div><p id="category" class="eyebrow"></p><h1 id="title"></h1><p id="description" class="lead"></p><div id="price" class="price"></div><a id="shop" class="btn" target="_blank" rel="noopener sponsored">Shop Now</a><p id="sellerLine" class="note hidden"></p><p class="note">Retailer confirms final price, availability, delivery, warranty and returns. TrendAura Hub may earn a commission from qualifying purchases at no extra cost to you.</p></div></div><section><p class="eyebrow">TrendAura Hub</p><h2>Discover Something New</h2><p id="detailsText">Explore Random. Discover Something. Buy What You Love.</p></section></div></main>
 <footer><a href="/">TrendAura Hub</a><p>Explore Random. Discover Something. Buy What You Love.</p></footer>
 <script>
 (async()=>{
  const id=new URLSearchParams(location.search).get("id");if(!id){document.getElementById("loading").classList.add("hidden");document.getElementById("missing").classList.remove("hidden");return}
  const db=window.supabase.createClient("https://tqjetmazsdwpmgorotgz.supabase.co","sb_publishable_PISTuP1UsORwywIqp5eK-g_O_eX8GAf");
  const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const {data:p,error}=await db.from("products").select("id,title,category,market,price,compare_at_price,affiliate_url,image_url,image_urls,description,status").eq("id",id).eq("status","published").maybeSingle();
+ const {data:p,error}=await db.from("products").select("id,title,category,market,price,compare_at_price,affiliate_url,image_url,image_urls,description,status,seller_name").eq("id",id).eq("status","published").maybeSingle();
  if(error||!p){document.getElementById("loading").classList.add("hidden");document.getElementById("missing").classList.remove("hidden");return}
  const imgs=(Array.isArray(p.image_urls)?p.image_urls.filter(Boolean):[]);if(p.image_url&&!imgs.includes(p.image_url))imgs.unshift(p.image_url);const main=imgs[0]||"";
  const currency=p.market==="pk"?"PKR ":"$";const price=String(p.price||"").trim();const old=String(p.compare_at_price||"").trim();
  document.getElementById("loading").classList.add("hidden");document.getElementById("content").classList.remove("hidden");
  document.getElementById("marketCrumb").textContent=p.market==="pk"?"Pakistan":"Global";document.getElementById("backLink").href=p.market==="pk"?"/pk/":"/global/";
  document.getElementById("backLink").textContent=p.market==="pk"?"← Pakistan Collection":"← Global Collection";
- document.getElementById("crumbTitle").textContent=p.title||"Product";document.getElementById("category").textContent=p.category||"Featured find";
+ document.getElementById("crumbTitle").textContent=p.title||"Product";document.getElementById("category").textContent=p.category||"Featured find";if(p.seller_name){const seller=document.getElementById("sellerLine");seller.textContent="Listed by "+p.seller_name;seller.classList.remove("hidden")}
  document.getElementById("title").textContent=p.title||"Discover this find";document.getElementById("description").textContent=p.description||"Discover this product and view the retailer's latest details.";
  document.getElementById("mainImage").src=main;document.getElementById("mainImage").alt=p.title||"Product image";
  document.getElementById("thumbs").innerHTML=imgs.slice(1).map((u,i)=>'<button type="button" aria-label="Show product image '+(i+2)+'"><img src="'+esc(u)+'" alt=""></button>').join("");
