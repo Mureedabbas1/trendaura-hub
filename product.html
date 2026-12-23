@@ -26,7 +26,7 @@ main{padding:38px 0 70px}.crumb{font-size:13px;color:var(--muted);margin-bottom:
 <script>
 (async()=>{
  const id=new URLSearchParams(location.search).get("id");if(!id){document.getElementById("loading").classList.add("hidden");document.getElementById("missing").classList.remove("hidden");return}
- const db=window.supabase.createClient("https://tqjetmazsdwpmgorotgz.supabase.co","sb_publishable_PISTuP1UsORwywIqp5eK-g_O_X8GAf");
+ const db=window.supabase.createClient("https://tqjetmazsdwpmgorotgz.supabase.co","sb_publishable_PISTuP1UsORwywIqp5eK-g_O_eX8GAf");
  const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const {data:p,error}=await db.from("products").select("id,title,category,market,price,compare_at_price,affiliate_url,image_url,image_urls,description,status").eq("id",id).eq("status","published").maybeSingle();
  if(error||!p){document.getElementById("loading").classList.add("hidden");document.getElementById("missing").classList.remove("hidden");return}
