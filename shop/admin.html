@@ -2,6 +2,45 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TrendAura Store Admin</title><link rel="icon" href="/trendaura-logo.jpg"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"></script>
 <style>
 :root{--navy:#102033;--gold:#d1b477;--paper:#f3f1eb;--white:#fff;--ink:#1c2938;--muted:#77818c;--line:#e7e5df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 Jost,sans-serif;padding:22px}.wrap{max-width:1200px;margin:auto}.brand{font:600 30px 'Cormorant Garamond',serif;color:var(--navy)}.brand span{color:#ad8c4c}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin:18px 0}.login{max-width:440px;margin:9vh auto}h1,h2{font-family:'Cormorant Garamond',serif;margin:4px 0 12px}h1{font-size:38px}h2{font-size:27px}.muted{color:var(--muted)}label{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:#65717d;margin:9px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}textarea{min-height:90px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}.btn{border:0;border-radius:8px;padding:11px 15px;background:var(--navy);color:var(--gold);font:700 11px Jost;letter-spacing:1px;text-transform:uppercase;cursor:pointer;margin:5px 5px 0 0}.secondary{background:#f0eee7;color:#293747;border:1px solid var(--line)}.danger{background:#fff0ed;color:#a43b33}.hidden{display:none!important}.msg{font-size:13px;white-space:pre-wrap}.error{color:#a43b33}.ok{color:#24623c}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:var(--navy);color:white;padding:16px;border-radius:10px}.stat b{display:block;color:var(--gold);font:600 30px 'Cormorant Garamond',serif}.item{display:grid;grid-template-columns:65px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.item img{width:65px;height:65px;object-fit:contain;background:#f7f6f2;border-radius:8px}.item h3{margin:0}.item p{margin:2px 0;color:var(--muted);font-size:12px}.order{border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}.orderhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.order small{color:var(--muted)}@media(max-width:700px){body{padding:12px 8px}.panel{padding:15px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.stats{grid-template-columns:repeat(3,1fr)}.item{grid-template-columns:52px 1fr}.item img{width:52px;height:52px}.item>div:last-child{grid-column:2}}
+
+/* Premium dashboard refresh */
+:root{--navy:#14263d;--gold:#c6a66b;--paper:#f5f7fb;--white:#fff;--ink:#182538;--muted:#718096;--line:#e5eaf1;--accent:#315b83}
+body{min-height:100vh;background:radial-gradient(ellipse at 8% 0%,#e7eef8 0,transparent 38%),linear-gradient(135deg,#f7f9fc,#eef2f7);padding:30px 22px;color:var(--ink)}
+.wrap{max-width:1320px}
+.brand{display:inline-block;font:600 34px 'Cormorant Garamond',serif;letter-spacing:.2px;color:#14263d;margin:2px 0 8px}
+.brand span{color:#b18b4d}
+.brand small{font:700 9px Jost,sans-serif;letter-spacing:2.5px;color:#8492a5!important;margin-top:1px}
+.panel{background:rgba(255,255,255,.96);border:1px solid #e6ebf2;border-radius:18px;padding:25px;margin:18px 0;box-shadow:0 12px 35px rgba(23,42,68,.055)}
+.login{max-width:460px;margin:9vh auto;padding:34px}
+h1,h2{color:#172b45;letter-spacing:-.3px}
+h1{font-size:42px;line-height:1.1}
+h2{font-size:29px}
+.muted{color:#8491a2}
+label{font-size:10px;letter-spacing:1.15px;color:#64748b;margin:13px 0 6px}
+input,select,textarea{padding:13px 14px;border:1px solid #dce3ec;border-radius:10px;background:#fbfcfe;color:#1d2b3d;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#7897b8;box-shadow:0 0 0 3px rgba(68,112,158,.12);background:#fff}
+.btn{border-radius:10px;padding:12px 17px;background:linear-gradient(135deg,#182d48,#294866);color:#f2d9a6;letter-spacing:.8px;box-shadow:0 5px 12px rgba(20,38,61,.12);transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(20,38,61,.18)}
+.secondary{background:#f3f6fa;color:#30445c;border:1px solid #dfe6ef;box-shadow:none}
+.secondary:hover{background:#eaf0f7;box-shadow:none}
+.danger{background:#fff3f1;color:#a6423a;border:1px solid #f5d8d4;box-shadow:none}
+.head{align-items:center}
+.head>div:first-child>p{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#9a7a45;margin:0 0 7px}
+.stats{gap:15px;margin:22px 0}
+.stat{position:relative;overflow:hidden;background:linear-gradient(135deg,#14263d,#294968);padding:19px 21px;border:1px solid rgba(255,255,255,.1);border-radius:15px;box-shadow:0 9px 20px rgba(20,38,61,.1);font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:#dce6f1}
+.stat:after{content:"";position:absolute;width:95px;height:95px;border:1px solid rgba(224,194,139,.16);border-radius:50%;right:-25px;top:-35px}
+.stat b{font:600 34px 'Cormorant Garamond',serif;color:#e2c58f;margin-top:4px}
+.item{padding:15px 0;border-bottom:1px solid #edf0f4}
+.item img{width:62px;height:62px;object-fit:cover;background:#f4f6f9;border:1px solid #e8edf3;border-radius:11px}
+.item h3{font-size:14px;color:#20344d;font-weight:700}
+.item p{line-height:1.45}
+.order{border:1px solid #e7ecf2;border-radius:13px;padding:17px;margin:12px 0;background:#fcfdff}
+.orderhead b{color:#20344d}
+.order select{max-width:260px}
+#products,#orders{margin-top:12px}
+.msg{margin-top:12px}
+@media(max-width:700px){body{padding:15px 10px}.brand{font-size:30px}.panel{padding:17px;border-radius:15px}.login{margin:6vh auto;padding:24px}h1{font-size:34px}.stats{gap:7px}.stat{padding:12px 9px;font-size:9px;letter-spacing:.4px;border-radius:11px}.stat b{font-size:27px}.head>div:last-child{width:100%}.head>div:last-child .btn{margin-top:8px}.item{gap:9px}.order{padding:13px}}
+
 </style></head><body><main class="wrap"><div class="brand">TrendAura <span>Store</span> <small style="display:block;font:10px Jost;letter-spacing:2px;color:#8b7650">PRIVATE STORE MANAGEMENT</small></div>
 <section id="login" class="panel login"><p class="muted">ADMIN ACCESS</p><h1>Store dashboard</h1><p class="muted">Sign in using your authorised TrendAura Hub admin account.</p><label>Email</label><input id="email" type="email" value="trendora917@gmail.com"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="signin" class="btn">Sign in</button><p id="loginmsg" class="msg error"></p></section>
 <section id="app" class="hidden"><div class="head"><div><p class="muted">STORE CONTROL CENTRE</p><h1>Manage your own products</h1><span id="who" class="muted"></span></div><div><a class="btn secondary" href="/shop/" target="_blank">View store</a><button id="logout" class="btn secondary">Sign out</button></div></div>
