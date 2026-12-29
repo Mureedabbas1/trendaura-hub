@@ -41,6 +41,31 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:#7897b8;box-shado
 .msg{margin-top:12px}
 @media(max-width:700px){body{padding:15px 10px}.brand{font-size:30px}.panel{padding:17px;border-radius:15px}.login{margin:6vh auto;padding:24px}h1{font-size:34px}.stats{gap:7px}.stat{padding:12px 9px;font-size:9px;letter-spacing:.4px;border-radius:11px}.stat b{font-size:27px}.head>div:last-child{width:100%}.head>div:last-child .btn{margin-top:8px}.item{gap:9px}.order{padding:13px}}
 
+
+/* Cashmere + Espresso + Cornflower Blue palette */
+:root{--navy:#3b2b27;--gold:#6495ed;--paper:#eadbcd;--white:#fffaf5;--ink:#352722;--muted:#88766c;--line:#e2d1c2;--accent:#6495ed}
+body{background:radial-gradient(ellipse at 8% 0%,#f4e8dc 0,transparent 42%),linear-gradient(135deg,#eadbcd,#dfcbbb);color:#352722}
+.brand{color:#3b2b27}.brand span{color:#6495ed}.brand small{color:#8a776c!important}
+.panel{background:rgba(255,250,245,.96);border-color:#e2d1c2;box-shadow:0 12px 34px rgba(59,43,39,.075)}
+h1,h2{color:#3b2b27}.muted{color:#88766c}
+label{color:#725f55}
+input,select,textarea{background:#fffdf9;border-color:#ddcbbb;color:#352722}
+input:focus,select:focus,textarea:focus{border-color:#6495ed;box-shadow:0 0 0 3px rgba(100,149,237,.16);background:#fff}
+.btn{background:linear-gradient(135deg,#3b2b27,#594139);color:#fff;border:1px solid #3b2b27;box-shadow:0 5px 12px rgba(59,43,39,.13)}
+.btn:hover{background:linear-gradient(135deg,#4a352f,#65483e)}
+.secondary{background:#f2e6dc;color:#3b2b27;border:1px solid #d9c5b5;box-shadow:none}
+.secondary:hover{background:#e8d8ca;box-shadow:none}
+.danger{background:#fff0eb;color:#9d453a;border:1px solid #efcfc5;box-shadow:none}
+.head>div:first-child>p{color:#6495ed}
+.stat{background:linear-gradient(135deg,#3b2b27,#523b34);border-color:rgba(255,255,255,.12);box-shadow:0 9px 20px rgba(59,43,39,.13);color:#f4e5d8}
+.stat b{color:#8db0f5}
+.item{border-bottom-color:#ecdfd4}
+.item img{background:#f5ece4;border-color:#e6d7ca}
+.item h3,.orderhead b{color:#3b2b27}
+.order{border-color:#e6d7ca;background:#fffaf5}
+.order select{background:#fffdf9}
+@media(max-width:700px){.stat{background:linear-gradient(135deg,#3b2b27,#523b34)}}
+
 </style></head><body><main class="wrap"><div class="brand">TrendAura <span>Store</span> <small style="display:block;font:10px Jost;letter-spacing:2px;color:#8b7650">PRIVATE STORE MANAGEMENT</small></div>
 <section id="login" class="panel login"><p class="muted">ADMIN ACCESS</p><h1>Store dashboard</h1><p class="muted">Sign in using your authorised TrendAura Hub admin account.</p><label>Email</label><input id="email" type="email" value="trendora917@gmail.com"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="signin" class="btn">Sign in</button><p id="loginmsg" class="msg error"></p></section>
 <section id="app" class="hidden"><div class="head"><div><p class="muted">STORE CONTROL CENTRE</p><h1>Manage your own products</h1><span id="who" class="muted"></span></div><div><a class="btn secondary" href="/shop/" target="_blank">View store</a><button id="logout" class="btn secondary">Sign out</button></div></div>
