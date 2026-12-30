@@ -72,7 +72,7 @@ input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(100,149
 <button id="upload" class="btn full" type="button" disabled>Upload photos & create IDs</button>
 <div id="uploadmsg" class="msg"></div>
 <div id="idbox" class="idbox hidden">
-<label for="productid">Your Product ID · Copy and send it in ChatGPT</label>
+<label for="productid">Product IDs · Copy all IDs and send them in ChatGPT</label>
 <textarea id="productids" rows="7" readonly style="width:100%;padding:12px;border:1px solid #d9c7b8;border-radius:10px;background:#fff;font:12px/1.6 monospace;resize:vertical"></textarea><button id="copy" class="btn full" type="button">Copy All IDs</button>
 <p class="muted">Keep this ID. I will use it to attach your product details and publish the same photo in your store.</p>
 </div>
@@ -151,10 +151,10 @@ input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(100,149
     finally{$("upload").textContent="Upload photos & create IDs";$("upload").disabled=!selectedFiles.length}
   });
   $("copy").addEventListener("click",async()=>{
-    const id=$("productid").value;if(!id)return;
-    try{await navigator.clipboard.writeText(id);$("copy").textContent="Copied ✓"}
-    catch{$("productid").select();document.execCommand("copy");$("copy").textContent="Copied ✓"}
-    setTimeout(()=>$("copy").textContent="Copy ID",1600);
+    const ids=$("productids").value;if(!ids)return;
+    try{await navigator.clipboard.writeText(ids);$("copy").textContent="Copied ✓"}
+    catch{$("productids").select();document.execCommand("copy");$("copy").textContent="Copied ✓"}
+    setTimeout(()=>$("copy").textContent="Copy All IDs",1600);
   });
   check();
 })();
