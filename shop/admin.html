@@ -36,7 +36,7 @@ input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(100,149
 .uploadzone strong{display:block;color:var(--espresso);font-size:14px}
 .uploadzone small{display:block;margin-top:5px;color:var(--muted)}
 .uploadzone input{display:none}
-.preview{display:block;max-width:100%;max-height:260px;margin:18px auto 0;border-radius:13px;object-fit:contain}
+.preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:10px;max-height:360px;overflow:auto;margin:18px 0 0}.preview figure{margin:0;padding:7px;border:1px solid var(--line);border-radius:10px;background:#fff}.preview img{display:block;width:100%;height:90px;object-fit:contain}.preview figcaption{font-size:10px;color:var(--muted);overflow-wrap:anywhere;text-align:center}
 .idbox{margin-top:22px;padding:18px;border:1px solid #d9e4fa;border-radius:15px;background:#f2f6ff}
 .idbox label{margin-top:0;color:#5875a8}
 .idrow{display:flex;gap:8px;align-items:stretch}
@@ -63,17 +63,17 @@ input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(100,149
 <div class="topbar"><button id="logout" class="btn secondary" type="button">Sign out</button></div>
 <p class="eyebrow">TREND AURA HUB · PRODUCT INTAKE</p>
 <h1>Upload product photo</h1>
-<p>Choose one clear product image. A unique Product ID will be created automatically.</p>
+<p>Choose multiple product images at once. Each photo gets its own unique Product ID.</p>
 <label class="uploadzone" for="photo">
-<span><strong>＋ Choose product photo</strong><small>JPG, PNG, WEBP or AVIF · Maximum 5 MB</small></span>
-<input id="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+<span><strong>＋ Choose product photo</strong><small>Select multiple photos · JPG, PNG, WEBP or AVIF · 5 MB each</small></span>
+<input id="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple>
 </label>
-<img id="preview" class="preview hidden" alt="Selected product preview">
-<button id="upload" class="btn full" type="button" disabled>Upload photo & create ID</button>
+<div id="preview" class="preview hidden"></div>
+<button id="upload" class="btn full" type="button" disabled>Upload photos & create IDs</button>
 <div id="uploadmsg" class="msg"></div>
 <div id="idbox" class="idbox hidden">
 <label for="productid">Your Product ID · Copy and send it in ChatGPT</label>
-<div class="idrow"><input id="productid" type="text" readonly><button id="copy" class="btn" type="button">Copy ID</button></div>
+<textarea id="productids" rows="7" readonly style="width:100%;padding:12px;border:1px solid #d9c7b8;border-radius:10px;background:#fff;font:12px/1.6 monospace;resize:vertical"></textarea><button id="copy" class="btn full" type="button">Copy All IDs</button>
 <p class="muted">Keep this ID. I will use it to attach your product details and publish the same photo in your store.</p>
 </div>
 <div class="tip">Next step: Send me the Product ID here, along with the product name, price, category, stock and any details you want shown.</div>
@@ -84,7 +84,7 @@ input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(100,149
   const db=supabase.createClient("https://tqjetmazsdwpmgorotgz.supabase.co","sb_publishable_PISTuP1UsORwywIqp5eK-g_O_eX8GAf");
   const ADMIN="trendora917@gmail.com";
   const $=id=>document.getElementById(id);
-  let selectedFile=null,previewUrl=null;
+  let selectedFiles=[],previewUrls=[];
   const setMsg=(id,text,cls="")=>{$(id).textContent=text;$(id).className="msg "+cls};
   function show(user){
     const allowed=user?.email?.toLowerCase()===ADMIN;
@@ -106,33 +106,49 @@ input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(100,149
   $("logout").addEventListener("click",async()=>{await db.auth.signOut();show(null)});
   db.auth.onAuthStateChange((event,session)=>show(session?.user||null));
   $("photo").addEventListener("change",()=>{
-    selectedFile=$("photo").files?.[0]||null;
+    selectedFiles=Array.from($("photo").files||[]);
     $("idbox").classList.add("hidden");
-    $("upload").disabled=!selectedFile;
+    $("upload").disabled=!selectedFiles.length;
     setMsg("uploadmsg","");
-    if(previewUrl)URL.revokeObjectURL(previewUrl);
-    if(selectedFile){
-      if(!["image/jpeg","image/png","image/webp","image/avif"].includes(selectedFile.type)){selectedFile=null;$("photo").value="";$("upload").disabled=true;setMsg("uploadmsg","Please choose a JPG, PNG, WEBP or AVIF image.","error");$("preview").classList.add("hidden");return}
-      if(selectedFile.size>5*1024*1024){selectedFile=null;$("photo").value="";$("upload").disabled=true;setMsg("uploadmsg","Image is larger than 5 MB. Please choose a smaller photo.","error");$("preview").classList.add("hidden");return}
-      previewUrl=URL.createObjectURL(selectedFile);$("preview").src=previewUrl;$("preview").classList.remove("hidden");
-    }else{$("preview").classList.add("hidden")}
+    previewUrls.forEach(URL.revokeObjectURL);previewUrls=[];
+    const validTypes=["image/jpeg","image/png","image/webp","image/avif"];
+    const invalid=selectedFiles.find(f=>!validTypes.includes(f.type)||f.size>5*1024*1024);
+    if(invalid){
+      selectedFiles=[];$("photo").value="";$("upload").disabled=true;
+      $("preview").classList.add("hidden");$("preview").innerHTML="";
+      setMsg("uploadmsg",!validTypes.includes(invalid.type)?"Unsupported image type: "+invalid.name:"Image exceeds 5 MB: "+invalid.name,"error");return;
+    }
+    if(selectedFiles.length){
+      $("preview").innerHTML=selectedFiles.map((file,index)=>{
+        const url=URL.createObjectURL(file);previewUrls.push(url);
+        return '<figure><img src="'+url+'" alt=""><figcaption>'+String(index+1)+'. '+file.name.replace(/[&<>"]/g,'')+'</figcaption></figure>';
+      }).join("");
+      $("preview").classList.remove("hidden");
+      setMsg("uploadmsg",selectedFiles.length+" photos selected. Ready to upload.","ok");
+    }else{$("preview").classList.add("hidden");$("preview").innerHTML="";}
   });
   $("upload").addEventListener("click",async()=>{
-    if(!selectedFile)return;
-    $("upload").disabled=true;$("upload").textContent="Uploading…";$("idbox").classList.add("hidden");setMsg("uploadmsg","Uploading your product photo…");
+    if(!selectedFiles.length)return;
+    const files=[...selectedFiles];
+    $("upload").disabled=true;$("upload").textContent="Uploading…";$("idbox").classList.add("hidden");
+    const created=[],failed=[];
     try{
       const {data:{user}}=await db.auth.getUser();
       if(user?.email?.toLowerCase()!==ADMIN)throw new Error("Please sign in again with the authorised admin account.");
-      const id=crypto.randomUUID();
-      const path="admin-pending/"+id;
-      const {error}=await db.storage.from("product-images").upload(path,selectedFile,{contentType:selectedFile.type,cacheControl:"3600",upsert:false});
-      if(error)throw error;
-      $("productid").value=id;
-      $("idbox").classList.remove("hidden");
-      setMsg("uploadmsg","Photo uploaded successfully. Your Product ID is ready.","ok");
-      $("photo").value="";selectedFile=null;$("upload").disabled=true;
+      for(let index=0;index<files.length;index++){
+        const file=files[index];setMsg("uploadmsg","Uploading photo "+(index+1)+" of "+files.length+"…");
+        const id=crypto.randomUUID(),path="admin-pending/"+id;
+        const {error}=await db.storage.from("product-images").upload(path,file,{contentType:file.type,cacheControl:"3600",upsert:false});
+        if(error){failed.push(file.name+": "+error.message);continue;}
+        created.push({name:file.name,id});
+      }
+      $("productids").value=created.map((x,i)=>(i+1)+". "+x.name+"\n"+x.id).join("\n\n");
+      if(created.length){$("idbox").classList.remove("hidden");}
+      if(failed.length)setMsg("uploadmsg",created.length+" photo(s) uploaded. "+failed.length+" failed:\n"+failed.join("\n"),"error");
+      else setMsg("uploadmsg","Success! "+created.length+" photo(s) uploaded. Each has its own Product ID.","ok");
+      $("photo").value="";selectedFiles=[];previewUrls.forEach(URL.revokeObjectURL);previewUrls=[];$("preview").classList.add("hidden");$("preview").innerHTML="";
     }catch(error){setMsg("uploadmsg",error.message||"Upload failed. Please try again.","error")}
-    finally{$("upload").textContent="Upload photo & create ID";$("upload").disabled=!selectedFile}
+    finally{$("upload").textContent="Upload photos & create IDs";$("upload").disabled=!selectedFiles.length}
   });
   $("copy").addEventListener("click",async()=>{
     const id=$("productid").value;if(!id)return;
