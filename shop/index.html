@@ -23,7 +23,7 @@ footer{background:var(--navy);color:#ffffffa9;text-align:center;padding:34px 15p
 #taWelcome:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:#d9bd8018;filter:blur(75px);top:20%;left:calc(50% - 170px)}
 #taWelcome.hide{opacity:0;visibility:hidden;pointer-events:none}
 .ta-welcome-inner{position:relative;z-index:1;padding:30px 22px;animation:taWelcomeRise 1s ease both}
-.ta-welcome-mark{width:76px;height:76px;margin:0 auto 20px;border:1px solid #d9bd80;border-radius:50%;display:grid;place-items:center;color:#d9bd80;font:600 37px 'Cormorant Garamond',serif;box-shadow:0 0 35px #d9bd8030}
+.ta-welcome-mark{display:block;width:min(190px,48vw);height:110px;object-fit:contain;margin:0 auto 18px;filter:drop-shadow(0 8px 22px #0006)}
 .ta-welcome-name{font:600 clamp(35px,7vw,58px)/1.05 'Cormorant Garamond',serif;letter-spacing:2px}
 .ta-welcome-name span{color:#d9bd80}
 .ta-welcome-line{margin:15px 0 0;color:#e5d7b7;font-size:11px;letter-spacing:3px;text-transform:uppercase}
@@ -31,7 +31,7 @@ footer{background:var(--navy);color:#ffffffa9;text-align:center;padding:34px 15p
 .ta-welcome-rule{width:64px;height:1px;background:#d9bd80;margin:24px auto 0}
 @keyframes taWelcomeRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 </style></head><body>
-<div id="taWelcome" role="status" aria-label="Welcome to TrendAura Hub"><div class="ta-welcome-inner"><div class="ta-welcome-mark">T</div><div class="ta-welcome-name">TrendAura <span>Hub</span></div><div class="ta-welcome-line">Random Shopping Is The New Trend</div><p class="ta-welcome-sub">Explore Random. Discover Something. Buy What You Love.</p><div class="ta-welcome-rule"></div></div></div>
+<div id="taWelcome" role="status" aria-label="Welcome to TrendAura Hub"><div class="ta-welcome-inner"><img class="ta-welcome-mark" src="/trendaura-logo.jpg" alt="TrendAura Hub logo"><div class="ta-welcome-name">TrendAura <span>Hub</span></div><div class="ta-welcome-line">Random Shopping Is The New Trend</div><p class="ta-welcome-sub">Explore Random. Discover Something. Buy What You Love.</p><div class="ta-welcome-rule"></div></div></div>
 <div class="top">✦ TRENDAURA STORE · ORIGINAL FINDS, OWNED BY US ✦</div>
 <header><div class="wrap nav"><a class="logo" href="/">TrendAura <span>Hub</span></a><nav class="navlinks"><a href="/">Home</a></nav><a class="cart" href="/shop/checkout.html">Bag (<b id="cartCount">0</b>)</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">The TrendAura Store</div><h1>Discover Something New.<br><em>Shop What You Love.</em></h1><p>Explore our own collection of hand-picked products. Clear prices, simple ordering and personal customer support.</p><a class="btn" href="#products">Shop the collection</a></div></section>
