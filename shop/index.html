@@ -67,7 +67,7 @@ footer{background:var(--navy);color:#ffffffa9;text-align:center;padding:34px 15p
 :root{--paper:#f7f3ea;--line:#e8dfca;--muted:#6f766f}
 html{scroll-behavior:smooth}
 body{background:var(--paper)}
-.wrap{width:min(1240px,92%)}
+.wrap{width:min(1160px,92%)}
 .top{background:#06201a;border-bottom:1px solid #e3c07a33}
 header{position:sticky;top:0;z-index:50;background:#0a2a23f2;backdrop-filter:blur(10px)}
 .nav{min-height:72px}
@@ -88,24 +88,22 @@ main{padding-top:60px;scroll-margin-top:90px}
 .tools{margin-bottom:30px}
 .tools input,.tools select{border-radius:40px;padding:14px 22px;box-shadow:0 4px 16px #0f3b320a}
 .tools input:focus,.tools select:focus{outline:2px solid var(--gold);outline-offset:1px}
-#grid .product{border-radius:16px;box-shadow:0 4px 18px #0f3b320d;transition:transform .3s,box-shadow .3s,border-color .3s}
+#grid .product{box-shadow:0 4px 18px #0f3b320d;transition:transform .3s,box-shadow .3s,border-color .3s}
 #grid .product:hover{transform:translateY(-6px);box-shadow:0 20px 40px #0f3b3226}
-#grid .product-media{aspect-ratio:4/5;border-radius:11px}
 #grid .product img{transition:transform .5s}
 #grid .product:hover img{transform:scale(1.05)}
 #grid .product h3{font-weight:500}
-#grid .price{font-weight:700;font-size:15px}
+#grid .price{font-weight:700}
 #grid .delivery-charge{color:var(--muted)!important;font-weight:400!important;font-size:10px!important}
-#grid .product>.btn{border-radius:30px;padding:8px 4px;transition:.25s}
+#grid .product>.btn{border-radius:30px;transition:.25s}
 #grid .discount-badge{border-radius:30px;padding:4px 9px}
 .note{text-align:center;border-radius:16px}
 footer{background:#06201a;border-top:2px solid var(--gold);padding:48px 15px 90px}
 footer>a{font:600 30px 'Cormorant Garamond',serif}
-@media(max-width:620px){header{position:static}.hero{padding:52px 0 58px}.trust b{font-size:15px}.trust div{font-size:10px;padding:13px 4px}#grid .price{font-size:13px}}
+@media(max-width:620px){header{position:static}.hero{padding:52px 0 58px}.trust b{font-size:15px}.trust div{font-size:10px;padding:13px 4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#grid .product,#grid .product img{transition:none}}
 
 /* ===== Organised catalogue ===== */
-#grid.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 #grid .group{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:22px 0 0;font:600 30px 'Cormorant Garamond',serif;color:var(--navy)}
 #grid .group:first-child{margin-top:0}
 #grid .group:after{content:"";flex:1;height:1px;background:var(--line)}
@@ -114,8 +112,7 @@ footer>a{font:600 30px 'Cormorant Garamond',serif}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:0 0 28px}
 .chips button{border:1px solid var(--line);background:var(--white);color:var(--navy);border-radius:30px;padding:9px 18px;font:500 13px Jost,sans-serif;cursor:pointer}
 .chips button.on{background:var(--navy);border-color:var(--navy);color:var(--gold)}
-@media(max-width:900px){#grid.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
-@media(max-width:620px){#grid.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#grid .group{font-size:24px}.chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-bottom:6px}.chips button{white-space:nowrap}}
+@media(max-width:620px){#grid .group{font-size:24px}.chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-bottom:6px}.chips button{white-space:nowrap}}
 </style></head><body>
 <div id="taWelcome" role="status" aria-label="Welcome to TrendAura Hub"><div class="ta-welcome-inner"><img class="ta-welcome-mark" src="/trendaura-logo.jpg" alt="TrendAura Hub logo"><div class="ta-welcome-name">TrendAura <span>Hub</span></div><div class="ta-welcome-line">Random Shopping Is The New Trend</div><p class="ta-welcome-sub">Explore Random. Discover Something. Buy What You Love.</p><div class="ta-welcome-rule"></div></div></div>
 <div class="top">✦ TRENDAURA STORE · ORIGINAL FINDS, OWNED BY US ✦</div>
