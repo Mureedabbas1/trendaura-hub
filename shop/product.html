@@ -17,7 +17,7 @@ main{width:min(1180px,92%);margin:26px auto 70px}.crumb{font-size:12px;color:var
 .gallery{min-width:0}.hero{height:clamp(390px,49vw,590px);background:#fff;border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;overflow:hidden;padding:18px}
 .hero img{width:100%;height:100%;object-fit:contain}.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}.thumb{width:76px;height:76px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:4px;cursor:pointer;overflow:hidden}.thumb.active{border:2px solid var(--green)}.thumb img{width:100%;height:100%;object-fit:contain}
 .info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,38px)}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#9b793e;font-weight:700}.info h1{font:600 clamp(31px,4vw,46px)/1.12 'Cormorant Garamond',serif;color:var(--green);margin:9px 0 8px}.code{font-size:12px;color:var(--muted);letter-spacing:.5px}.price-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:23px 0 5px}.price{font-size:29px;font-weight:700;color:var(--green)}.old{font-size:16px;color:#929292;text-decoration:line-through}.save{font-size:11px;color:#176347;background:#e9f4ed;border-radius:20px;padding:4px 10px;font-weight:700}
-.stock{display:inline-flex;align-items:center;gap:7px;color:#28734c;font-size:12px;font-weight:700;margin:8px 0 18px}.dot{width:7px;height:7px;background:#32945c;border-radius:50%}.rule{height:1px;background:var(--line);margin:19px 0}.delivery{display:flex;gap:12px;align-items:center;background:#f8f6f0;border-radius:10px;padding:12px 14px;font-size:13px;color:#4d5a50}.delivery b{display:block;color:var(--green)}.desc-title{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);font-weight:700;margin:22px 0 8px}.description{white-space:pre-line;color:#535c55;font-size:14px;line-height:1.85}.order{display:flex;justify-content:center;align-items:center;gap:10px;background:var(--green);color:#fff;padding:15px 20px;border-radius:8px;margin-top:25px;font-size:13px;font-weight:700;letter-spacing:1.2px;transition:.2s}.order:hover{background:#1a5b4c}.secure{font-size:11px;color:var(--muted);text-align:center;margin-top:10px}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}.benefit{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px;text-align:center;font-size:12px;color:#566159}.benefit strong{display:block;color:var(--green);font-size:13px;margin-bottom:3px}.status{background:white;border:1px solid var(--line);border-radius:14px;text-align:center;padding:65px 20px;color:var(--muted)}
+.stock{display:inline-flex;align-items:center;gap:7px;color:#28734c;font-size:12px;font-weight:700;margin:8px 0 18px}.dot{width:7px;height:7px;background:#32945c;border-radius:50%}.rule{height:1px;background:var(--line);margin:19px 0}.delivery{display:flex;gap:12px;align-items:center;background:#f8f6f0;border-radius:10px;padding:12px 14px;font-size:13px;color:#4d5a50}.delivery b{display:block;color:var(--green)}.desc-title{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);font-weight:700;margin:22px 0 8px}.description{color:#535c55;font-size:14px;line-height:1.85}.desc-section{margin:0 0 20px}.desc-section h3{font:600 19px 'Cormorant Garamond',serif;color:var(--green);margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}.desc-section p{margin:7px 0}.desc-section ul{margin:7px 0 10px;padding-left:21px}.desc-section li{padding:2px 0}.detail-row{margin:8px 0}.detail-row strong{color:var(--green)}.order{display:flex;justify-content:center;align-items:center;gap:10px;background:var(--green);color:#fff;padding:15px 20px;border-radius:8px;margin-top:25px;font-size:13px;font-weight:700;letter-spacing:1.2px;transition:.2s}.order:hover{background:#1a5b4c}.secure{font-size:11px;color:var(--muted);text-align:center;margin-top:10px}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}.benefit{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px;text-align:center;font-size:12px;color:#566159}.benefit strong{display:block;color:var(--green);font-size:13px;margin-bottom:3px}.status{background:white;border:1px solid var(--line);border-radius:14px;text-align:center;padding:65px 20px;color:var(--muted)}
 footer{background:var(--deep);color:#d7d9d2;text-align:center;padding:28px 15px;font-size:12px}footer strong{display:block;font:600 24px 'Cormorant Garamond',serif;color:var(--gold);margin-bottom:5px}
 @media(max-width:760px){header{padding:14px 4%}.brand{font-size:27px}.nav{gap:13px;font-size:12px}main{margin-top:18px}.product{grid-template-columns:1fr;gap:18px}.hero{height:min(105vw,460px);padding:12px}.info{padding:22px}.benefits{gap:7px}.benefit{padding:10px 5px;font-size:10px}.benefit strong{font-size:11px}}
 @media(max-width:390px){.nav{gap:9px;font-size:11px}.benefits{grid-template-columns:1fr}.benefit{font-size:12px}}
@@ -38,25 +38,35 @@ if(error||!p){el.textContent="This product is unavailable. Please return to the 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const code=(p.title.match(/ADPM-\d+-\d+|BR-KW-\d+|WT-\d+|AL-\d+|JJ-\d+/)||[])[0]||"";
 const formatDescription=raw=>{
- let s=String(raw||"").replace(/\\n/g,"\n").replace(/\r/g,"");
- const lines=s.split("\n").map(x=>x.trim()).filter(Boolean);
- const heading=/^(PRODUCT DETAILS|PRODUCT FEATURES|FEATURES|SET INCLUDES|WHAT'S INCLUDED|PERFECT FOR|PRICE & DELIVERY|PRICE DETAILS|IMPORTANT NOTE|NOTE|OFFER DETAILS|PRODUCT HIGHLIGHTS)$/i;
+ let s=String(raw||"").replace(/\\\\n/g,"\n").replace(/\\r/g,"").replace(/[ \t]+/g," ").trim();
+ // Split inline labels and common section names even when the saved description is one long paragraph.
+ const labels=["Product Overview","Product Highlights","Key Features","Features","Set Includes","What's Included","Package Includes","Measurements","Specifications","Fabric Details","Material","Perfect For","Price & Delivery","Price Details","Offer Details","Important Note","Note","Original Price","Discount","Special Price","You Save","Delivery Charges","Delivery"];
+ const labelPattern=labels.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|");
+ s=s.replace(new RegExp("(?<!^)(?<!\\n)\\s+("+labelPattern+")\\s*:", "gi"),"\n$1:");
+ s=s.replace(/\\s+(Original Price|Discount|Special Price|You Save|Delivery Charges)\\s*:/gi,"\n$1:");
+ const lines=s.split(/\\n+/).map(x=>x.trim()).filter(Boolean);
  const sections=[];let current={title:"Product Overview",items:[]};
  const flush=()=>{if(current.items.length)sections.push(current);};
- for(const line of lines){
-  if(heading.test(line)){flush();current={title:line,items:[]};continue;}
-  if(/^(PRICE:|OFFER PRICE:|DELIVERY:|DELIVERY CHARGES:)/i.test(line)&&current.title==="Product Overview"&&current.items.length){flush();current={title:"Price & Delivery",items:[]};}
+ const heading=/^(PRODUCT OVERVIEW|PRODUCT HIGHLIGHTS|KEY FEATURES|FEATURES|SET INCLUDES|WHAT'S INCLUDED|PACKAGE INCLUDES|MEASUREMENTS|SPECIFICATIONS|FABRIC DETAILS|MATERIAL|PERFECT FOR|PRICE & DELIVERY|PRICE DETAILS|OFFER DETAILS|IMPORTANT NOTE|NOTE)$/i;
+ for(let line of lines){
+  line=line.replace(/^[-•▪]+\\s*/,"").trim();
+  if(heading.test(line)){flush();current={title:line.replace(/\\b\\w/g,x=>x.toUpperCase()),items:[]};continue;}
+  const m=line.match(/^(Original Price|Discount|Special Price|You Save|Delivery Charges|Delivery|Price)\\s*:\\s*(.*)$/i);
+  if(m){if(current.title!=="Price & Delivery"){flush();current={title:"Price & Delivery",items:[]};}current.items.push(m[1]+": "+m[2]);continue;}
+  if(/^Product Highlights\\s*:/i.test(line)){flush();current={title:"Product Highlights",items:[line.replace(/^Product Highlights\\s*:\\s*/i,"")]};continue;}
   current.items.push(line);
  }
  flush();
  return sections.map(sec=>{
-  const items=sec.items.map(line=>{
-   if(/^[-•▪]/.test(line))return '<li>'+esc(line.replace(/^[-•▪]\s*/,""))+'</li>';
-   const m=line.match(/^([A-Z][A-Z &'()/.-]{1,35}):\s*(.+)$/);
-   return m?'<p><strong>'+esc(m[1])+':</strong> '+esc(m[2])+'</p>':'<p>'+esc(line)+'</p>';
+  let content="";
+  sec.items.forEach(line=>{
+   const m=line.match(/^([A-Z][A-Z &'()/.-]{1,35}):\\s*(.+)$/);
+   if(m){const parts=m[2].split(/\\s*;\\s*/).filter(Boolean);content+='<div class="detail-row"><strong>'+esc(m[1])+':</strong> '+(parts.length>1?'<ul>'+parts.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':esc(m[2]))+'</div>';return;}
+   const parts=line.split(/\\s*;\\s*/).filter(Boolean);
+   if(parts.length>1)content+='<ul>'+parts.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
+   else content+='<p>'+esc(line)+'</p>';
   });
-  const list=items.filter(x=>x.startsWith("<li>")),rest=items.filter(x=>!x.startsWith("<li>"));
-  return '<section class="desc-section"><h3>'+esc(sec.title)+'</h3>'+rest.join("")+(list.length?'<ul>'+list.join("")+'</ul>':"")+'</section>';
+  return '<section class="desc-section"><h3>'+esc(sec.title)+'</h3>'+content+'</section>';
  }).join("");
 };
 const images=[...new Set([p.image_url,...(Array.isArray(p.image_urls)?p.image_urls:[])].filter(Boolean))];
