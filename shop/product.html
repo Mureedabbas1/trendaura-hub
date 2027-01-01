@@ -38,32 +38,32 @@ if(error||!p){el.textContent="This product is unavailable. Please return to the 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const code=(p.title.match(/ADPM-\d+-\d+|BR-KW-\d+|WT-\d+|AL-\d+|JJ-\d+/)||[])[0]||"";
 const formatDescription=raw=>{
- let s=String(raw||"").replace(/\\n/g,"\n").replace(/\r/g,"").replace(/[ \t]+/g," ").trim();
- const labels=["Product Overview","Product Highlights","Key Features","Features","Set Includes","What's Included","Package Includes","Measurements","Specifications","Fabric Details","Material","Perfect For","Price & Delivery","Price Details","Offer Details","Important Note","Note","Original Price","Discount","Special Price","You Save","Delivery Charges","Delivery"];
- const labelPattern=labels.join("|");
- s=s.replace(new RegExp("\\s+("+labelPattern+")\\s*:", "gi"),"\n$1:");
+ let s=String(raw||"").replace(/\\n/g,"\n").replace(/\r/g,"").trim();
+ const headingNames=["Product Overview","Product Highlights","Key Features","Features","Set Includes","What's Included","Package Includes","Measurements","Specifications","Fabric Details","Material","Perfect For","Price & Delivery","Price Details","Offer Details","Important Note","Note"];
+ for(const h of headingNames){
+  const re=new RegExp("\\s*"+h+"\\s*:?\\s*","gi");
+  s=s.replace(re,"\n"+h.toUpperCase()+"\n");
+ }
+ s=s.replace(/\s+(Original Price|Discount|Special Price|You Save|Delivery Charges|Delivery|Price)\s*:/gi,"\n$1:");
  const lines=s.split(/\n+/).map(x=>x.trim()).filter(Boolean);
- const sections=[];let current={title:"Product Overview",items:[]};
+ const sections=[];let current={title:"PRODUCT OVERVIEW",items:[]};
  const flush=()=>{if(current.items.length)sections.push(current);};
  const heading=/^(PRODUCT OVERVIEW|PRODUCT HIGHLIGHTS|KEY FEATURES|FEATURES|SET INCLUDES|WHAT'S INCLUDED|PACKAGE INCLUDES|MEASUREMENTS|SPECIFICATIONS|FABRIC DETAILS|MATERIAL|PERFECT FOR|PRICE & DELIVERY|PRICE DETAILS|OFFER DETAILS|IMPORTANT NOTE|NOTE)$/i;
  for(let line of lines){
-  line=line.replace(/^[-•▪]+\s*/,"").trim();
-  if(heading.test(line)){flush();current={title:line.replace(/\b\w/g,x=>x.toUpperCase()),items:[]};continue;}
-  const m=line.match(/^(Original Price|Discount|Special Price|You Save|Delivery Charges|Delivery|Price)\s*:\s*(.*)$/i);
-  if(m){if(current.title!=="Price & Delivery"){flush();current={title:"Price & Delivery",items:[]};}current.items.push(m[1]+": "+m[2]);continue;}
-  current.items.push(line);
+  if(heading.test(line)){flush();current={title:line,items:[]};continue;}
+  const priceLine=line.match(/^(Original Price|Discount|Special Price|You Save|Delivery Charges|Delivery|Price)\s*:\s*(.*)$/i);
+  if(priceLine){if(current.title!=="PRICE & DELIVERY"){flush();current={title:"PRICE & DELIVERY",items:[]};}current.items.push(priceLine[1]+": "+priceLine[2]);continue;}
+  current.items.push(line.replace(/^[-•▪]+\s*/,""));
  }
  flush();
  return sections.map(sec=>{
-  let content="";
-  sec.items.forEach(line=>{
+  const content=sec.items.map(line=>{
    const m=line.match(/^([A-Z][A-Z &'()/.-]{1,35}):\s*(.+)$/);
-   if(m){const parts=m[2].split(/\s*;\s*/).filter(Boolean);content+='<div class="detail-row"><strong>'+esc(m[1])+':</strong> '+(parts.length>1?'<ul>'+parts.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':esc(m[2]))+'</div>';return;}
-   const parts=line.split(/\s*;\s*/).filter(Boolean);
-   if(parts.length>1)content+='<ul>'+parts.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
-   else content+='<p>'+esc(line)+'</p>';
-  });
-  return '<section class="desc-section"><h3>'+esc(sec.title)+'</h3>'+content+'</section>';
+   if(m)return '<div class="detail-row"><strong>'+esc(m[1])+':</strong> '+esc(m[2])+'</div>';
+   const bits=line.split(/\s*;\s*/).filter(Boolean);
+   return bits.length>1?'<ul>'+bits.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'<p>'+esc(line)+'</p>';
+  }).join("");
+  return '<section class="desc-section"><h3>'+esc(sec.title.replace(/\b\w/g,x=>x.toUpperCase()))+'</h3>'+content+'</section>';
  }).join("");
 };
 const images=[...new Set([p.image_url,...(Array.isArray(p.image_urls)?p.image_urls:[])].filter(Boolean))];
