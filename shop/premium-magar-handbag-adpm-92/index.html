@@ -41,7 +41,7 @@ footer{background:var(--navy);color:#ffffffad;text-align:center;padding:30px 15p
  const db=window.supabase.createClient("https://tqjetmazsdwpmgorotgz.supabase.co","sb_publishable_PISTuP1UsORwywIqp5eK-g_O_eX8GAf");
  const $=id=>document.getElementById(id);
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const {data:p,error}=await db.from("store_products").select("id,title,slug,category,price,stock,image_url,image_urls,description,is_active").eq("slug",slug).eq("is_active",true).maybeSingle();
+ const {data:p,error}=await db.from("store_products").select("id,title,slug,category,price,compare_at_price,stock,image_url,image_urls,description,is_active").eq("slug",slug).eq("is_active",true).maybeSingle();
  $("loading").hidden=true;
  if(error||!p){$("missing").hidden=false;return}
  $("content").hidden=false;
@@ -49,7 +49,7 @@ footer{background:var(--navy);color:#ffffffad;text-align:center;padding:30px 15p
  $("category").textContent=p.category||"Ladies Handbags";
  $("description").textContent=p.description||"Crocodile-textured large handbag with elegant hard shoulder handles.";
  $("details").textContent=p.description||"Spacious, stylish handbag with a luxurious textured finish.";
- $("price").textContent=Number(p.price)>0?"PKR "+Number(p.price).toLocaleString("en-PK"):"Price Coming Soon";
+ const currentPrice=Number(p.price)||0,oldPrice=Number(p.compare_at_price)||0,off=oldPrice>currentPrice&&currentPrice>0?Math.round((oldPrice-currentPrice)*100/oldPrice):0;\n $("price").innerHTML=currentPrice>0?"PKR "+currentPrice.toLocaleString("en-PK")+(off?" <span style=\\"font-size:17px;color:#9298a0;text-decoration:line-through;margin-left:8px\\">PKR "+oldPrice.toLocaleString("en-PK")+"</span> <span style=\\"display:inline-block;background:#b4432f;color:#fff;padding:4px 8px;border-radius:5px;font-size:12px;margin-left:6px\\">-"+off+"% OFF</span>":""):"Price Coming Soon";\n const delivery=document.createElement("p");delivery.style.cssText="font-size:13px;color:#98783e;font-weight:600;margin:8px 0 16px";delivery.textContent="Delivery Charges: PKR 250 (per product)";$("price").insertAdjacentElement("afterend",delivery);
  const images=Array.isArray(p.image_urls)?p.image_urls.filter(Boolean):[];
  if(p.image_url&&!images.includes(p.image_url))images.unshift(p.image_url);
  $("mainImage").src=images[0]||"/trendaura-logo.jpg";
