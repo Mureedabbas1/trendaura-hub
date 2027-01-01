@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://trendaurahub.store/shop/ladies-gift-set-zircon-watch-jewellery-hr-wt-889/">
 <meta property="og:type" content="product"><meta property="og:site_name" content="TrendAura Hub">
 <meta property="og:title" content="Ladies Gift Set Collection – HR WATCHES (WT-889) | TrendAura Hub">
-<meta property="og:description" content="Fancy zircon digital watch with a trending random jewellery set and gift box. Price: PKR 2,900.">
+<meta property="og:description" content="Fancy zircon digital watch with a trending random jewellery set and gift box. Price: PKR 2,726 (6% OFF; was PKR 2,900). Delivery charges: PKR 250.">
 <meta property="og:image" content="https://tqjetmazsdwpmgorotgz.supabase.co/storage/v1/object/public/product-images/admin-pending/b240a9ba-723c-4ff2-b501-471658d459ad">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/trendaura-logo.jpg">
@@ -31,7 +31,7 @@ section{background:var(--white);border:1px solid var(--line);border-radius:12px;
 <div><div class="eyebrow">Watches · HR WATCHES</div><h1>Ladies Gift Set Collection – HR WATCHES (WT-889)</h1>
 <p class="lead">Make every moment special with this beautiful ladies gift set. A stylish combination of a fancy zircon digital watch and a most-trending random jewellery set, presented with a jewellery box.</p>
 <div class="price"><strong>Price: PKR 2,726</strong> <span style="font-size:17px;color:#9298a0;text-decoration:line-through;margin-left:8px">PKR 2,900</span> <span style="display:inline-block;background:#9f2f35;color:#fff;padding:5px 9px;border-radius:5px;font-size:12px;margin-left:8px">6% OFF</span></div>
-<p><strong>What's Included:</strong> Fancy zircon digital watch, trending random jewellery set and jewellery box.</p>
+<p><strong>What's Included:</strong> Fancy zircon digital watch, trending random jewellery set and jewellery box.</p><p style="font-size:13px;color:#98783e;font-weight:600;margin:8px 0 16px">Delivery Charges: PKR 250 (per product). No free delivery.</p>
 <a class="btn" href="https://wa.me/923404612368?text=Assalam-o-Alaikum%20TrendAura%20Hub!%20I%20want%20details%20about%20this%20Ladies%20Gift%20Set%20Collection.%20Product%20Code%3A%20WT-889.%20Please%20confirm%20price%2C%20watch%20style%20(ARM%2FAAPM)%2C%20box%20option%20and%20availability." target="_blank" rel="noopener noreferrer">Order Now</a>
 <p style="font-size:12px;color:#737b87">Special offer: 6% OFF. Save PKR 174. Contact us to confirm availability, watch style and box option.</p>
 </div></div>
@@ -40,18 +40,5 @@ section{background:var(--white);border:1px solid var(--line);border-radius:12px;
 </ul><p>Jewellery designs are selected randomly. Actual colours and design details may vary slightly from the pictures.</p></section>
 </main><footer><a href="/">TrendAura Hub</a><p>Random Shopping Is The New Trend.</p><p><a href="/terms.html">Terms</a> · <a href="/contact.html">Contact</a></p><p><a href="https://wa.me/923404612368">WhatsApp: +92 340 4612368</a></p></footer>
 
-<script>
-(async()=>{try{
- const db=window.supabase?.createClient?.("https://tqjetmazsdwpmgorotgz.supabase.co","sb_publishable_PISTuP1UsORwywIqp5eK-g_O_eX8GAf");
- if(!db)return;
- const {data:p,error}=await db.from("store_products").select("price,compare_at_price").eq("slug","ladies-gift-set-zircon-watch-jewellery-hr-wt-889").eq("is_active",true).maybeSingle();
- if(error||!p)return;
- const el=document.querySelector(".price");if(!el)return;
- const price=Number(p.price)||0,old=Number(p.compare_at_price)||0;
- const off=old>price&&price>0?Math.round((old-price)*100/old):0;
- el.innerHTML=price>0?'<strong>Price: PKR '+price.toLocaleString("en-PK")+'</strong>'+(old>price?' <span style="font-size:17px;color:#9298a0;text-decoration:line-through;margin-left:8px">PKR '+old.toLocaleString("en-PK")+'</span>':'')+(off?' <span style="display:inline-block;background:#9f2f35;color:#fff;padding:5px 9px;border-radius:5px;font-size:12px;margin-left:8px">-'+off+'% OFF</span>':''):'Price Coming Soon';
- let delivery=document.getElementById("taDeliveryInfo");if(!delivery){delivery=document.createElement("p");delivery.id="taDeliveryInfo";delivery.style.cssText="font-size:13px;color:#98783e;font-weight:600;margin:8px 0 16px";delivery.textContent="Delivery Charges: PKR 250 (per product)";el.insertAdjacentElement("afterend",delivery)}
- const desc=document.querySelector('meta[name="description"]');if(desc&&off)desc.content="Ladies Gift Set Collection "+price.toLocaleString("en-PK")+" PKR, save "+off+"% (was "+old.toLocaleString("en-PK")+" PKR).";
-}catch(e){console.warn("TrendAura product pricing sync",e)}})();
-</script>
+
 </body></html>
