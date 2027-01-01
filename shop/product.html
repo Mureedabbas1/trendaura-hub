@@ -39,11 +39,9 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const code=(p.title.match(/ADPM-\d+-\d+|BR-KW-\d+|WT-\d+|AL-\d+|JJ-\d+/)||[])[0]||"";
 const formatDescription=raw=>{
  let s=String(raw||"").replace(/\\n/g,"\n").replace(/\r/g,"").replace(/[ \t]+/g," ").trim();
- // Split inline labels and common section names even when the saved description is one long paragraph.
  const labels=["Product Overview","Product Highlights","Key Features","Features","Set Includes","What's Included","Package Includes","Measurements","Specifications","Fabric Details","Material","Perfect For","Price & Delivery","Price Details","Offer Details","Important Note","Note","Original Price","Discount","Special Price","You Save","Delivery Charges","Delivery"];
- const labelPattern=labels.map(x=>x.replace(/[.*+?^${}()|[\]\]/g,"\$&")).join("|");
- s=s.replace(new RegExp("(?<!^)(?<!\n)\s+("+labelPattern+")\s*:", "gi"),"\n$1:");
- s=s.replace(/\s+(Original Price|Discount|Special Price|You Save|Delivery Charges)\s*:/gi,"\n$1:");
+ const labelPattern=labels.join("|");
+ s=s.replace(new RegExp("\\s+("+labelPattern+")\\s*:", "gi"),"\n$1:");
  const lines=s.split(/\n+/).map(x=>x.trim()).filter(Boolean);
  const sections=[];let current={title:"Product Overview",items:[]};
  const flush=()=>{if(current.items.length)sections.push(current);};
@@ -53,7 +51,6 @@ const formatDescription=raw=>{
   if(heading.test(line)){flush();current={title:line.replace(/\b\w/g,x=>x.toUpperCase()),items:[]};continue;}
   const m=line.match(/^(Original Price|Discount|Special Price|You Save|Delivery Charges|Delivery|Price)\s*:\s*(.*)$/i);
   if(m){if(current.title!=="Price & Delivery"){flush();current={title:"Price & Delivery",items:[]};}current.items.push(m[1]+": "+m[2]);continue;}
-  if(/^Product Highlights\s*:/i.test(line)){flush();current={title:"Product Highlights",items:[line.replace(/^Product Highlights\s*:\s*/i,"")]};continue;}
   current.items.push(line);
  }
  flush();
