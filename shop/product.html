@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a2a23"><title>Product Details | TrendAura Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"></script>
+<style>
+:root{--green:#0f3b32;--gold:#e3c07a;--paper:#f7f3ea;--ink:#17251f;--line:#e8dfca}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 Jost,sans-serif}.top{background:#06201a;color:var(--gold);text-align:center;padding:9px;font-size:10px;letter-spacing:2px}header{background:#0a2a23;color:white;padding:15px 4%}.brand{font:600 28px 'Cormorant Garamond',serif}.brand span{color:var(--gold)}main{width:min(1050px,92%);margin:35px auto 65px}.back{display:inline-block;color:var(--green);margin-bottom:18px}.panel{display:grid;grid-template-columns:1fr 1fr;gap:34px;background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 12px 35px #0f3b3210}.photo{background:#f8f6f0;border-radius:14px;min-height:400px;display:grid;place-items:center}.photo img{width:100%;height:100%;max-height:560px;object-fit:contain}.category{color:#98712b;text-transform:uppercase;letter-spacing:2px;font-size:11px}.h{font:600 clamp(30px,4vw,43px)/1.12 'Cormorant Garamond',serif;color:var(--green);margin:8px 0}.code{font-size:12px;color:#777}.price{font-size:26px;font-weight:700;color:var(--green);margin:18px 0 5px}.delivery{font-weight:700;color:#98712b}.desc{white-space:pre-line;margin:22px 0;color:#424b45}.order{display:inline-block;background:var(--green);color:var(--gold);padding:13px 30px;border-radius:30px;font-weight:700;letter-spacing:1px}.order:hover{background:#17574a}.status{padding:50px;text-align:center;background:white;border-radius:12px}@media(max-width:700px){main{margin-top:20px}.panel{grid-template-columns:1fr;padding:14px;gap:20px}.photo{min-height:280px}.photo img{max-height:400px}}
+</style></head>
+<body><div class="top">✦ TRENDAURA STORE · ORIGINAL FINDS, OWNED BY US ✦</div><header><a class="brand" href="/">TrendAura <span>Hub</span></a></header>
+<main><a class="back" href="/shop/">← Back to Store</a><div id="content" class="status">Loading product details…</div></main>
+<script>
+(async()=>{
+const el=document.getElementById("content"),id=new URLSearchParams(location.search).get("id");
+if(!id){el.textContent="Product not found. Please return to the store.";return}
+const db=supabase.createClient("https://tqjetmazsdwpmgorotgz.supabase.co","sb_publishable_PISTuP1UsORwywIqp5eK-g_O_eX8GAf");
+const {data:p,error}=await db.from("store_products").select("id,title,slug,category,price,compare_at_price,stock,image_url,image_urls,description").eq("id",id).eq("is_active",true).maybeSingle();
+if(error||!p){el.textContent="This product is unavailable. Please return to the store.";return}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const code=(p.title.match(/ADPM-\d+-\d+|BR-KW-\d+|WT-\d+|AL-\d+|JJ-\d+/)||[])[0]||"";
+const free=/FREE DELIVERY/i.test(p.description||"");
+const images=[...new Set([p.image_url,...(Array.isArray(p.image_urls)?p.image_urls:[])].filter(Boolean))];
+const whatsapp="https://wa.me/923404612368?text="+encodeURIComponent("Assalam o Alaikum! I want to order: "+p.title+(code?" ("+code+")":"")+". Price: Rs. "+Number(p.price).toLocaleString("en-PK")+".");
+el.className="";
+el.innerHTML='<article class="panel"><div class="photo"><img id="mainPhoto" src="'+esc(images[0]||"/trendaura-logo.jpg")+'" alt="'+esc(p.title)+'"></div><div><div class="category">'+esc(p.category)+'</div><h1 class="h">'+esc(p.title)+'</h1>'+(code?'<div class="code">Product Code: '+esc(code)+'</div>':'')+'<div class="price">PKR '+Number(p.price).toLocaleString("en-PK")+(p.compare_at_price?'<span style="font-size:15px;color:#999;text-decoration:line-through;margin-left:10px">PKR '+Number(p.compare_at_price).toLocaleString("en-PK")+'</span>':'')+'</div><div class="delivery">'+(free?"🚚 FREE DELIVERY":"Delivery Charges: PKR 250")+'</div><div class="desc">'+esc(p.description||"")+'</div><a class="order" href="'+whatsapp+'" target="_blank" rel="noopener">ORDER NOW ON WHATSAPP</a></div></article>';
+if(images.length>1){const box=el.querySelector(".photo");const thumbs=document.createElement("div");thumbs.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px";images.forEach((src)=>{const b=document.createElement("button");b.type="button";b.style.cssText="width:64px;height:64px;padding:3px;border:1px solid #e8dfca;background:white;border-radius:7px;cursor:pointer";const im=document.createElement("img");im.src=src;im.style.cssText="width:100%;height:100%;object-fit:contain";b.appendChild(im);b.onclick=()=>el.querySelector("#mainPhoto").src=src;thumbs.appendChild(b)});box.after(thumbs)}
+})();
+</script></body></html>
