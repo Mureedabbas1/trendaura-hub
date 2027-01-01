@@ -37,12 +37,34 @@ const {data:p,error}=await db.from("store_products").select("id,title,slug,categ
 if(error||!p){el.textContent="This product is unavailable. Please return to the store.";return}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const code=(p.title.match(/ADPM-\d+-\d+|BR-KW-\d+|WT-\d+|AL-\d+|JJ-\d+/)||[])[0]||"";
+const formatDescription=raw=>{
+ let s=String(raw||"").replace(/\\n/g,"\n").replace(/\r/g,"");
+ const lines=s.split("\n").map(x=>x.trim()).filter(Boolean);
+ const heading=/^(PRODUCT DETAILS|PRODUCT FEATURES|FEATURES|SET INCLUDES|WHAT'S INCLUDED|PERFECT FOR|PRICE & DELIVERY|PRICE DETAILS|IMPORTANT NOTE|NOTE|OFFER DETAILS|PRODUCT HIGHLIGHTS)$/i;
+ const sections=[];let current={title:"Product Overview",items:[]};
+ const flush=()=>{if(current.items.length)sections.push(current);};
+ for(const line of lines){
+  if(heading.test(line)){flush();current={title:line,items:[]};continue;}
+  if(/^(PRICE:|OFFER PRICE:|DELIVERY:|DELIVERY CHARGES:)/i.test(line)&&current.title==="Product Overview"&&current.items.length){flush();current={title:"Price & Delivery",items:[]};}
+  current.items.push(line);
+ }
+ flush();
+ return sections.map(sec=>{
+  const items=sec.items.map(line=>{
+   if(/^[-•▪]/.test(line))return '<li>'+esc(line.replace(/^[-•▪]\s*/,""))+'</li>';
+   const m=line.match(/^([A-Z][A-Z &'()/.-]{1,35}):\s*(.+)$/);
+   return m?'<p><strong>'+esc(m[1])+':</strong> '+esc(m[2])+'</p>':'<p>'+esc(line)+'</p>';
+  });
+  const list=items.filter(x=>x.startsWith("<li>")),rest=items.filter(x=>!x.startsWith("<li>"));
+  return '<section class="desc-section"><h3>'+esc(sec.title)+'</h3>'+rest.join("")+(list.length?'<ul>'+list.join("")+'</ul>':"")+'</section>';
+ }).join("");
+};
 const images=[...new Set([p.image_url,...(Array.isArray(p.image_urls)?p.image_urls:[])].filter(Boolean))];
 const price=Number(p.price)||0,old=Number(p.compare_at_price)||0;
 const delivery=/FREE DELIVERY/i.test(p.description||"")?"FREE DELIVERY":"Delivery Charges: PKR 250";
 const wa="https://wa.me/923404612368?text="+encodeURIComponent("Assalam o Alaikum! I want to order: "+p.title+(code?" ("+code+")":"")+". Price: Rs. "+price.toLocaleString("en-PK")+".");
 el.className="";
-el.innerHTML='<div class="product"><section class="gallery"><div class="hero"><img id="mainPhoto" src="'+esc(images[0]||"/trendaura-logo.jpg")+'" alt="'+esc(p.title)+'"></div><div class="thumbs" id="thumbs"></div></section><section class="info"><div class="eyebrow">'+esc(p.category||"TrendAura Collection")+'</div><h1>'+esc(p.title)+'</h1>'+(code?'<div class="code">PRODUCT CODE: '+esc(code)+'</div>':'')+'<div class="price-row"><span class="price">PKR '+price.toLocaleString("en-PK")+'</span>'+(old>price?'<span class="old">PKR '+old.toLocaleString("en-PK")+'</span><span class="save">'+Math.round((old-price)/old*100)+'% OFF</span>':'')+'</div><div class="stock"><span class="dot"></span>'+(Number(p.stock)>0?"IN STOCK":"AVAILABLE TO ORDER")+'</div><div class="delivery"><span>✦</span><div><b>'+delivery+'</b>Secure your order directly with TrendAura Hub.</div></div><div class="rule"></div><div class="desc-title">Product Description</div><div class="description">'+esc(p.description||"Please contact us for product details.")+'</div><a class="order" href="'+wa+'" target="_blank" rel="noopener">ORDER NOW ON WHATSAPP &nbsp; →</a><div class="secure">Direct customer support · Clear pricing · Easy WhatsApp ordering</div></section></div><div class="benefits"><div class="benefit"><strong>✦ Own Collection</strong>Selected by TrendAura</div><div class="benefit"><strong>✦ Personal Support</strong>WhatsApp assistance</div><div class="benefit"><strong>✦ Clear Charges</strong>No hidden costs</div></div>';
+el.innerHTML='<div class="product"><section class="gallery"><div class="hero"><img id="mainPhoto" src="'+esc(images[0]||"/trendaura-logo.jpg")+'" alt="'+esc(p.title)+'"></div><div class="thumbs" id="thumbs"></div></section><section class="info"><div class="eyebrow">'+esc(p.category||"TrendAura Collection")+'</div><h1>'+esc(p.title)+'</h1>'+(code?'<div class="code">PRODUCT CODE: '+esc(code)+'</div>':'')+'<div class="price-row"><span class="price">PKR '+price.toLocaleString("en-PK")+'</span>'+(old>price?'<span class="old">PKR '+old.toLocaleString("en-PK")+'</span><span class="save">'+Math.round((old-price)/old*100)+'% OFF</span>':'')+'</div><div class="stock"><span class="dot"></span>'+(Number(p.stock)>0?"IN STOCK":"AVAILABLE TO ORDER")+'</div><div class="delivery"><span>✦</span><div><b>'+delivery+'</b>Secure your order directly with TrendAura Hub.</div></div><div class="rule"></div><div class="desc-title">Product Description</div><div class="description">'+formatDescription(p.description||"Please contact us for product details.")+'</div><a class="order" href="'+wa+'" target="_blank" rel="noopener">ORDER NOW ON WHATSAPP &nbsp; →</a><div class="secure">Direct customer support · Clear pricing · Easy WhatsApp ordering</div></section></div><div class="benefits"><div class="benefit"><strong>✦ Own Collection</strong>Selected by TrendAura</div><div class="benefit"><strong>✦ Personal Support</strong>WhatsApp assistance</div><div class="benefit"><strong>✦ Clear Charges</strong>No hidden costs</div></div>';
 const thumbs=el.querySelector("#thumbs");
 images.forEach((src,i)=>{const b=document.createElement("button");b.type="button";b.className="thumb"+(i===0?" active":"");b.setAttribute("aria-label","View product image "+(i+1));const im=document.createElement("img");im.src=src;im.alt=p.title+" image "+(i+1);b.appendChild(im);b.onclick=()=>{el.querySelector("#mainPhoto").src=src;thumbs.querySelectorAll(".thumb").forEach(x=>x.classList.remove("active"));b.classList.add("active")};thumbs.appendChild(b)});
 })();
