@@ -43,8 +43,11 @@ footer{background:var(--navy);color:#ffffffa9;text-align:center;padding:34px 15p
 #grid .price{font-size:15px;line-height:1.35;min-height:34px;margin:8px 0 3px}
 #grid .was{display:inline-block;margin:0 0 0 5px;font-size:11px}
 #grid .delivery-charge{min-height:18px}
-#grid .product-actions{display:grid;grid-template-columns:1fr;gap:6px;margin-top:auto}
-#grid .product-actions .btn{display:block;width:100%;margin:0;padding:8px 6px;font-size:10px;text-align:center;white-space:nowrap}
+#grid .product-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:auto;padding-top:10px}
+#grid .product-actions .btn{display:flex;align-items:center;justify-content:center;min-height:38px;width:100%;margin:0;padding:8px 5px;border:1px solid var(--navy);border-radius:30px;background:var(--navy);color:var(--gold);font:600 10px/1.2 Jost,sans-serif;letter-spacing:.4px;text-align:center;text-transform:uppercase;white-space:normal;transition:background .2s,color .2s}
+#grid .product-actions .btn:hover{background:var(--navy2);border-color:var(--navy2);color:#fff}
+#grid .product-actions .btn[href^="https://wa.me"]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+#grid .product-actions .btn[href^="https://wa.me"]:hover{background:#f0d293;border-color:#f0d293;color:var(--navy)}
 @media(max-width:900px){#grid.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 @media(max-width:620px){
   #grid.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 2px}
@@ -56,7 +59,7 @@ footer{background:var(--navy);color:#ffffffa9;text-align:center;padding:34px 15p
   #grid .price{font-size:12px;min-height:32px}
   #grid .was{font-size:9px;margin-left:3px}
   #grid .delivery-charge{font-size:9px!important}
-  #grid .product-actions .btn{font-size:9px;letter-spacing:.2px;padding:7px 3px}
+  #grid .product-actions .btn{min-height:35px;font-size:9px;letter-spacing:0;padding:7px 3px}
 }
 /* Card colours */
 #grid .price{color:var(--navy)}
